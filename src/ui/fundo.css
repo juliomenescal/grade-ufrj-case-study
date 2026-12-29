@@ -1,0 +1,194 @@
+/*
+ * Fundo da aplicação "Gradiente dinâmico" (preferência em fundo.ts, <html data-fundo="onda">): uma onda de aurora roxa
+ * neon atravessa a tela. Sem o atributo nada daqui se aplica: nem camada, nem cores, nem animação.
+ * Uma única camada (body::before), fora do React: não reinicia ao navegar nem ao mexer no menu. O desenho (SVG, com os
+ * roxos da marca) é pintado uma vez; depois só `translate` e `transform` se movem.
+ *
+ * Sem emenda: a onda se repete a cada --onda-p na horizontal e o percurso mede exatamente um --onda-p. O balanço vertical
+ * não altera essa repetição, então segue no próprio tempo.
+ * A inclinação está no desenho, não em rotate/skew: camadas inclinadas deixam pontos claros nas junções da GPU.
+ */
+:root[data-fundo='onda'] {
+  --onda: url('./onda-clara.svg');
+  --onda-menu: 80%;
+  --onda-painel: 78%;
+  --onda-cartao: 88%;
+  --onda-p: 125vmax;
+  /* compensam a luz por trás: texto secundário e linhas de pré-requisito não perdem leitura */
+  --text-secondary: #4e475b;
+  --edge-pending: #7d7590;
+  /* o fundo liso continua no <html> */
+  body {
+    background: transparent;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    inset: -14vh 0 -14vh calc(var(--onda-p) * -1);
+    translate: calc(var(--onda-p) * 0.9);
+    background: var(--onda) 0 0 / var(--onda-p) 100%;
+  }
+  &.dark {
+    --onda: url('./onda-escura.svg');
+    --onda-menu: 64%;
+    --onda-painel: 60%;
+    --onda-cartao: 74%;
+    --text-secondary: #d0c5e1;
+    --edge-pending: #8b7ba6;
+  }
+  /* WebKit: a mesma onda na tela pequena de fundo.ts; o bloco faz o balanço e a tela, o percurso */
+  #onda,
+  #onda canvas {
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0;
+  }
+  #onda canvas {
+    position: absolute;
+    inset: -14vh auto auto calc(var(--onda-p) * -1);
+    width: 225vmax;
+    height: 128vh;
+    transform: translateX(calc(var(--onda-p) * 0.9));
+  }
+  &[data-onda-tela] body::before {
+    display: none;
+  }
+  /* no celular a grade fica direto sobre a luz, sem painel: mais fraca */
+  @media (max-width: 1023px) {
+    body::before,
+    #onda {
+      opacity: 0.75;
+    }
+  }
+  /* computador: menu, painel da grade e cartões de resumo deixam passar um pouco da luz. Os cartões das disciplinas
+     seguem opacos. No celular, cabeçalho e navegação também (o iOS usa a cor sólida deles nas bordas do sistema) */
+  @media (min-width: 1024px) {
+    #menu-lateral {
+      background-color: color-mix(in srgb, var(--surface) var(--onda-menu), transparent);
+    }
+    .painel-grade {
+      background-color: color-mix(in srgb, var(--surface) var(--onda-painel), transparent);
+    }
+    main .surface.shadow-card {
+      background-color: color-mix(in srgb, var(--surface) var(--onda-cartao), transparent);
+    }
+  }
+}
+
+@keyframes onda-passa {
+  from {
+    translate: 0;
+  }
+  to {
+    translate: var(--onda-p);
+  }
+}
+/* uma senoide em 16 trechos: sobe e desce sem virada brusca */
+@keyframes onda-balanca {
+  0% {
+    transform: translateY(0);
+  }
+  6.25% {
+    transform: translateY(4.6vh);
+  }
+  12.5% {
+    transform: translateY(8.5vh);
+  }
+  18.75% {
+    transform: translateY(11.1vh);
+  }
+  25% {
+    transform: translateY(12vh);
+  }
+  31.25% {
+    transform: translateY(11.1vh);
+  }
+  37.5% {
+    transform: translateY(8.5vh);
+  }
+  43.75% {
+    transform: translateY(4.6vh);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  56.25% {
+    transform: translateY(-4.6vh);
+  }
+  62.5% {
+    transform: translateY(-8.5vh);
+  }
+  68.75% {
+    transform: translateY(-11.1vh);
+  }
+  75% {
+    transform: translateY(-12vh);
+  }
+  81.25% {
+    transform: translateY(-11.1vh);
+  }
+  87.5% {
+    transform: translateY(-8.5vh);
+  }
+  93.75% {
+    transform: translateY(-4.6vh);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+/*
+ * Movimento em passos de ~3 px, que mudam a imagem em cerca de 1 nível de cor em 255 (abaixo do que se percebe).
+ * Computador: 20 por segundo, 7% da GPU em repouso (Intel Iris Xe); contínuo, 60 por segundo, 23%. Em telas de toque a
+ * onda percorre menos pixels: 10 por segundo dão o mesmo passo com metade do trabalho. As duas animações andam nos mesmos
+ * instantes (25,6 s = 16 trechos de 32 passos): fora de fase, gerariam quadros a mais.
+ */
+@supports not (-webkit-hyphens: none) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-fundo='onda'] {
+      body::before {
+        animation:
+          onda-passa 32s steps(640) infinite,
+          onda-balanca 25.6s steps(32) infinite;
+      }
+      &[data-oculto] body::before {
+        animation-play-state: paused;
+      }
+      @media (pointer: coarse) {
+        body::before {
+          animation-timing-function: steps(320), steps(16);
+        }
+      }
+    }
+  }
+}
+/*
+ * WebKit (só ele tem -webkit-hyphens): não acelera steps(), então lá o movimento é contínuo e só com `transform`, que o
+ * sistema executa fora da página, sem repintar nem ocupar a rolagem e a pinça. Mesmos percurso, balanço e tempos.
+ */
+@keyframes onda-corre {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--onda-p));
+  }
+}
+@supports (-webkit-hyphens: none) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-fundo='onda'] {
+      #onda {
+        animation: onda-balanca 25.6s linear infinite;
+      }
+      #onda canvas {
+        animation: onda-corre 32s linear infinite;
+      }
+      &[data-oculto] :is(#onda, #onda canvas) {
+        animation-play-state: paused;
+      }
+    }
+  }
+}

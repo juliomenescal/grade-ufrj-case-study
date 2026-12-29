@@ -1,0 +1,31 @@
+# dependencies and builds
+node_modules
+dist
+dist-*
+.vercel
+*.tsbuildinfo
+
+# test output
+test-results
+playwright-report
+coverage
+
+# personal academic data: never commit
+*.pdf
+*backup*.json
+*.gradebackup
+grade-ufrj-*.json
+
+# credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+supabase/.temp
+supabase/.branches
+
+# misc
+*.log
+.DS_Store
+Thumbs.db

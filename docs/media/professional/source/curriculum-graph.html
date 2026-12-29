@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Grade UFRJ · curriculum graph</title><link rel="stylesheet" href="shared.css">
+<style>
+body { width: 1600px; height: 980px; padding: 54px 64px } #graph { position: absolute; left: 0; top: 0 } h1 { font-size: 50px } .sub { font-size: 24px; margin-top: 8px }
+#legend { position: absolute; right: 64px; top: 66px; display: grid; grid-template-columns: repeat(3, auto); gap: 10px 26px; font-size: 18px } #legend span { display: flex; align-items: center; gap: 9px } i { width: 15px; height: 15px; border-radius: 5px }
+svg { position: absolute; left: 0; top: 0 } .node { position: absolute; width: 182px; height: 82px; border-radius: 14px; border: 2px solid; padding: 7px 10px 8px 12px; display: flex; flex-direction: column; justify-content: center }
+.node em { font-style: normal } .node b { font: 700 14px 'Cascadia Code', Consolas, monospace; opacity: 0.85 } .node span { font-size: 16.5px; line-height: 1.18; font-weight: 560; margin-top: 2px }
+footer { position: absolute; left: 64px; bottom: 34px; font-size: 19px }
+</style>
+<header><h1>A degree is a graph</h1><p class="sub">Courses are vertices. Prerequisites are directed edges.</p></header>
+<div id="legend"></div><div id="graph"></div><footer class="muted" id="f"></footer>
+<script src="data.js"></script>
+<script>
+// placement of the excerpt: [column, lane]; edges and states come from the app
+const at = { MAC118: [0, 3], MAC128: [1, 3], EEL350: [2, 3], EEL356: [2, 6], EEL315: [3, 0], EEL420: [3, 1.7], EEL410: [4, 0], EEL525: [4, 1.7], EEL555: [4, 2.9], EEL515: [5, 0], EEL660: [5, 4], EEL640: [5, 5], EEL630: [5, 6], EEL615: [6, 0], EEL711: [6, 2.45], EEL760: [6, 4], EEL740: [6, 5], EEL710: [6, 1.1] };
+const L = { aprovada: 'Passed', cursando: 'In progress', planejada: 'Planned', reprovada: 'Failed', pendente: 'Pending' };
+const X = (c) => 64 + c * 215, Y = (r) => 196 + r * 105, W = 182, H = 82;
+const { nodes, edges, critical, graph } = DATA;
+document.getElementById('legend').innerHTML = ['aprovada', 'cursando', 'planejada', 'pendente'].map((k) => `<span><i class="${k}" style="background:var(--c)"></i>${L[k]}</span>`).join('') + '<span><i style="background:none;height:0;width:26px;border-radius:0;border-top:5px solid #e07bff"></i>Longest pending chain</span><span><i style="background:none;height:0;width:26px;border-radius:0;border-top:2.5px dashed #e07bff"></i>Corequisite</span>';
+const shown = edges.filter((e) => at[e.from] && at[e.to]);
+const rank = (list, e, k) => { const s = list.sort((a, b) => at[a[k]][1] - at[b[k]][1]); return (s.indexOf(e) + 1) / (s.length + 1); };
+const path = (e) => {
+  const [c1, r1] = at[e.from], [c2, r2] = at[e.to];
+  if (c1 === c2) return `M${X(c1) + W / 2} ${r1 > r2 ? Y(r1) : Y(r1) + H}V${r1 > r2 ? Y(r2) + H + 9 : Y(r2) - 9}`;
+  const y1 = Y(r1) + H / 2, y2 = Y(r2) + H * rank(shown.filter((x) => x.to === e.to && at[x.from][0] !== c2), e, 'from'), x1 = X(c1) + W, x2 = X(c2) - 9;
+  const bend = Math.min(150, Math.max(16, (x2 - x1) * 0.55)); return `M${x1} ${y1}C${x1 + bend} ${y1} ${x2 - bend} ${y2} ${x2} ${y2}`;
+};
+const hot = (e) => critical.includes(e.from) && critical.includes(e.to);
+const mk = (id, c, s) => `<marker id="${id}" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="${s}" markerHeight="${s}" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+document.getElementById('graph').innerHTML = `<svg width="1600" height="980"><defs>${mk('a', '#8b7ba6', 6)}${mk('h', '#e07bff', 3.6)}${mk('o', '#e07bff', 5)}</defs>${shown.sort((a, b) => hot(a) - hot(b)).map((e) => `<path d="${path(e)}" fill="none" stroke="${hot(e) || e.type === 'co' ? '#e07bff' : '#8b7ba6'}" stroke-width="${hot(e) ? 5 : 2.2}" ${e.type === 'co' ? 'stroke-dasharray="6 5"' : ''} marker-end="url(#${hot(e) ? 'h' : e.type === 'co' ? 'o' : 'a'})"/>`).join('')}</svg>` +
+  Object.entries(at).map(([c, [x, y]]) => `<div class="node st ${nodes[c].status}" style="left:${X(x)}px;top:${Y(y)}px"><div><em class="chip">${L[nodes[c].status]}</em><b>${c}</b></div><span>${nodes[c].name}</span></div>`).join('');
+document.getElementById('f').textContent = `Excerpt: ${Object.keys(at).length} of ${graph.vertices} mandatory courses. Full graph: ${graph.prerequisites} prerequisites, ${graph.corequisites} corequisite. Fictional student.`;
+</script>

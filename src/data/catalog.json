@@ -1,0 +1,1525 @@
+{
+ "source": "Engenharia Eletrônica e de Computação (UFRJ), versão curricular 2012/1. Transcrição não oficial.",
+ "obligatory": [
+  {
+   "code": "EEL170",
+   "name": "Computacao I",
+   "credits": 5,
+   "hours": 90,
+   "period": 1
+  },
+  {
+   "code": "FIS111",
+   "name": "Física Experimental I",
+   "credits": 1,
+   "hours": 30,
+   "period": 1
+  },
+  {
+   "code": "FIT112",
+   "name": "Física I - a",
+   "credits": 4,
+   "hours": 60,
+   "period": 1
+  },
+  {
+   "code": "IQG111",
+   "name": "Química Ee",
+   "credits": 4,
+   "hours": 60,
+   "period": 1
+  },
+  {
+   "code": "MAC118",
+   "name": "Cálculo Difer e Integral I",
+   "credits": 6,
+   "hours": 90,
+   "period": 1
+  },
+  {
+   "code": "EEH210",
+   "name": "Engenharia e Meio Ambiente",
+   "credits": 2,
+   "hours": 30,
+   "period": 2
+  },
+  {
+   "code": "EEL270",
+   "name": "Computacao II",
+   "credits": 5,
+   "hours": 90,
+   "period": 2
+  },
+  {
+   "code": "EEL280",
+   "name": "Circuitos Logicos",
+   "credits": 5,
+   "hours": 90,
+   "period": 2
+  },
+  {
+   "code": "FIS121",
+   "name": "Física Experimental II",
+   "credits": 1,
+   "hours": 30,
+   "period": 2
+  },
+  {
+   "code": "FIT122",
+   "name": "Física II - a",
+   "credits": 4,
+   "hours": 60,
+   "period": 2
+  },
+  {
+   "code": "MAC128",
+   "name": "Cálculo Diferen e Integral II",
+   "credits": 4,
+   "hours": 60,
+   "period": 2
+  },
+  {
+   "code": "MAE125",
+   "name": "Álgebra Linear II",
+   "credits": 4,
+   "hours": 60,
+   "period": 2
+  },
+  {
+   "code": "EEG105",
+   "name": "Sistemas Projetivos",
+   "credits": 4,
+   "hours": 60,
+   "period": 3
+  },
+  {
+   "code": "EEL350",
+   "name": "Sistemas Lineares I",
+   "credits": 5,
+   "hours": 75,
+   "period": 3
+  },
+  {
+   "code": "EEL356",
+   "name": "Metodos Mat em Eng Eletronica",
+   "credits": 4,
+   "hours": 60,
+   "period": 3
+  },
+  {
+   "code": "FIM230",
+   "name": "Física III - a",
+   "credits": 4,
+   "hours": 60,
+   "period": 3
+  },
+  {
+   "code": "FIN231",
+   "name": "Física Experimental III",
+   "credits": 1,
+   "hours": 30,
+   "period": 3
+  },
+  {
+   "code": "MAC238",
+   "name": "Cálculo Diferen e Integral III",
+   "credits": 4,
+   "hours": 60,
+   "period": 3
+  },
+  {
+   "code": "EEL315",
+   "name": "Eletronica I",
+   "credits": 3,
+   "hours": 60,
+   "period": 4
+  },
+  {
+   "code": "EEL420",
+   "name": "Circuitos Eletricos I",
+   "credits": 5,
+   "hours": 75,
+   "period": 4
+  },
+  {
+   "code": "EEL470",
+   "name": "Algoritmos e Estrut.de Dados",
+   "credits": 5,
+   "hours": 75,
+   "period": 4
+  },
+  {
+   "code": "EEL480",
+   "name": "Sistemas Digitais",
+   "credits": 5,
+   "hours": 90,
+   "period": 4
+  },
+  {
+   "code": "FIM240",
+   "name": "Física IV - a",
+   "credits": 4,
+   "hours": 60,
+   "period": 4
+  },
+  {
+   "code": "FIN241",
+   "name": "Física Experimental IV",
+   "credits": 1,
+   "hours": 30,
+   "period": 4
+  },
+  {
+   "code": "EEL410",
+   "name": "Eletrônica II",
+   "credits": 5,
+   "hours": 90,
+   "period": 5
+  },
+  {
+   "code": "EEL525",
+   "name": "Circuitos Eletricos II",
+   "credits": 5,
+   "hours": 75,
+   "period": 5
+  },
+  {
+   "code": "EEL535",
+   "name": "Teoria Eletromagnetica II",
+   "credits": 5,
+   "hours": 75,
+   "period": 5
+  },
+  {
+   "code": "EEL555",
+   "name": "Sistemas Lineares II",
+   "credits": 5,
+   "hours": 75,
+   "period": 5
+  },
+  {
+   "code": "EEL580",
+   "name": "Arquitetura de Computadores",
+   "credits": 5,
+   "hours": 75,
+   "period": 5
+  },
+  {
+   "code": "EEL515",
+   "name": "Eletrônica III",
+   "credits": 5,
+   "hours": 90,
+   "period": 6
+  },
+  {
+   "code": "EEL630",
+   "name": "Modelos Probabilisticos em Eng",
+   "credits": 4,
+   "hours": 60,
+   "period": 6
+  },
+  {
+   "code": "EEL640",
+   "name": "Comunicações I",
+   "credits": 5,
+   "hours": 75,
+   "period": 6
+  },
+  {
+   "code": "EEL660",
+   "name": "Controle Linear I A",
+   "credits": 5,
+   "hours": 75,
+   "period": 6
+  },
+  {
+   "code": "EEL670",
+   "name": "Linguagens de Programacao",
+   "credits": 5,
+   "hours": 90,
+   "period": 6
+  },
+  {
+   "code": "EEL615",
+   "name": "Eletronica IV",
+   "credits": 5,
+   "hours": 90,
+   "period": 7
+  },
+  {
+   "code": "EEL711",
+   "name": "Processamento de Sinais",
+   "credits": 5,
+   "hours": 75,
+   "period": 7
+  },
+  {
+   "code": "EEL740",
+   "name": "Comunicações II",
+   "credits": 5,
+   "hours": 75,
+   "period": 7
+  },
+  {
+   "code": "EEL760",
+   "name": "Controle Linear II-A",
+   "credits": 5,
+   "hours": 75,
+   "period": 7
+  },
+  {
+   "code": "EEL770",
+   "name": "Sistemas Operacionais",
+   "credits": 5,
+   "hours": 75,
+   "period": 7
+  },
+  {
+   "code": "EELX00",
+   "name": "Projeto Integrado",
+   "credits": 1,
+   "hours": 30,
+   "period": 7
+  },
+  {
+   "code": "EEE387",
+   "name": "Conversao de Energia",
+   "credits": 5,
+   "hours": 75,
+   "period": 8
+  },
+  {
+   "code": "EEL710",
+   "name": "Instrum.e Tecnicas de Medidas",
+   "credits": 5,
+   "hours": 75,
+   "period": 8
+  },
+  {
+   "code": "EEWX00",
+   "name": "Projeto de Graduação",
+   "credits": 4,
+   "hours": 180,
+   "period": 8
+  },
+  {
+   "code": "EEI312",
+   "name": "Economia A",
+   "credits": 4,
+   "hours": 60,
+   "period": 9
+  },
+  {
+   "code": "EEI321",
+   "name": "Organizacao das Industrias",
+   "credits": 4,
+   "hours": 60,
+   "period": 10
+  },
+  {
+   "code": "EEWU00",
+   "name": "Estágio Obrigatório",
+   "credits": 2,
+   "hours": 160,
+   "period": 10
+  }
+ ],
+ "conditioned": [
+  {
+   "code": "COE471",
+   "name": "Sensores e Atuadores I",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "COE714",
+   "name": "Filtros Digitais",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE715",
+   "name": "Eletronica de Potencia I",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE717",
+   "name": "Program Concorrente",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE718",
+   "name": "Processam Adaptativo de Sinais",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE719",
+   "name": "Aplicacoes de Eletr de Potenc",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE728",
+   "name": "Redes de Computadores",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE729",
+   "name": "Arq Protoc de com p Redes Comp",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE732",
+   "name": "Sists.nao Lineares I",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE736",
+   "name": "Controle Digital",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE745",
+   "name": "Matematica para Controle",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE746",
+   "name": "Introducao a Robotica",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE768",
+   "name": "Processam de Sinais da Fala",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE775",
+   "name": "Proc de Sinais Aleatorios",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE776",
+   "name": "Detecao e Estimacao de Sinais",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE778",
+   "name": "Sistemas Multitaxas e Wavelets",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE781",
+   "name": "Compressao de Imagens",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE784",
+   "name": "Processam Digital de Imagens",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE793",
+   "name": "Simul Convers Estat de Pot",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE798",
+   "name": "Comunicacoes Moveis I",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE817",
+   "name": "Distrib Conteúdo na Internet",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE828",
+   "name": "Top Especiais em Redes de Comp",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COE829",
+   "name": "Top Esp em Protocolos de Comun",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "COP364",
+   "name": "Empreendedorismo I",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "COP481",
+   "name": "Novos Modelos de Negócio",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "COP503",
+   "name": "Gestão da Inovação",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "COP506",
+   "name": "Inovação e Empreendedorismo",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "COP507",
+   "name": "Inteligência Competitiva",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "COP511",
+   "name": "Comércio Eletrônico",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "COS600",
+   "name": "Animação e Jogos",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "COS601",
+   "name": "Bancos de Dados Avançados",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "COS605",
+   "name": "Fer.amb. de Des. de Software",
+   "credits": 4,
+   "hours": 90
+  },
+  {
+   "code": "CPE710",
+   "name": "Redes Móveis",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE713",
+   "name": "Aplic de Micr em Eletr de Pot",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE716",
+   "name": "Internet das Coisas",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE720",
+   "name": "Compactação de Sinais",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE721",
+   "name": "Redes Neurais Feedforward",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE722",
+   "name": "Redes Neurais Não Superv Clust",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE723",
+   "name": "Otimização Natural",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE729",
+   "name": "Segurança em Redes de Computad",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE730",
+   "name": "Inteligência de Enxame",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE739",
+   "name": "Sistemas a Eventos Discretos",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE747",
+   "name": "Diagnóstico de Falhas em Sist",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE759",
+   "name": "Top Esp Internet de Nova Geraç",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE767",
+   "name": "Comp Networks In Smart Grids",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE769",
+   "name": "Redes Adapt e Aprendizado Mult",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE772",
+   "name": "Estimação Linear Ótima",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE782",
+   "name": "Análise de Componentes Indepen",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE784",
+   "name": "Top Esp em Redes e Segurança",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE786",
+   "name": "Processamento de Imagens no Pi",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE794",
+   "name": "Top Esp Ferram Anális Sist Red",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE796",
+   "name": "Top Esp em Comunicações Móveis",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE797",
+   "name": "Tecnologia Sonar",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE825",
+   "name": "Roteamento em Redes de Comput",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE826",
+   "name": "Top Esp Comunic Móveis e Segur",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE846",
+   "name": "Aplic e Transp Redes de Comput",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "CPE847",
+   "name": "Progr Orient a Obj Redes Compu",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "EEE391",
+   "name": "Princ de Conversão de Energia",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL418",
+   "name": "Programação Avançada",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "EEL472",
+   "name": "Sintese Moderna de Circuitos",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL485",
+   "name": "Software I",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL606",
+   "name": "Optoeletronica",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL811",
+   "name": "Audio",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL812",
+   "name": "Circuitos de Potencia",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL813",
+   "name": "Circ Analóg Integr Proc Sinais",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL814",
+   "name": "Microeletronica I",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL815",
+   "name": "Microeletronica II",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL816",
+   "name": "Processamento de Voz",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL817",
+   "name": "Redes Neurais",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL818",
+   "name": "Arquitet. P/ Proc Dig Sinais",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL819",
+   "name": "Imagens Médicas",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL820",
+   "name": "Top Esp em Circ e Instrument",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL831",
+   "name": "Antenas e Propagacao",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL832",
+   "name": "Circuitos de Comunicacoes",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL833",
+   "name": "Microondas",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL834",
+   "name": "Proc Digital de Imagens",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL835",
+   "name": "Sistemas de Comunicacoes",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL836",
+   "name": "Telefonia",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL837",
+   "name": "Televisao Analogica",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL838",
+   "name": "Televisao Digital",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL839",
+   "name": "Transmissao Digital",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL840",
+   "name": "Top Esp em Sist Comunicacoes",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL841",
+   "name": "Novas Mídias",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL842",
+   "name": "Visão Computacional",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL850",
+   "name": "Software Livre Metod Particip",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL851",
+   "name": "Controle de Proc p/Computador",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "EEL852",
+   "name": "Controle Multivariavel",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL853",
+   "name": "Controle Otimo",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL854",
+   "name": "Identif de Sist e Contr Adapt",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL855",
+   "name": "Robotica e Automacao",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL856",
+   "name": "Sist.de Controle Nao Lineares",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL857",
+   "name": "Otimizacao em Grafos",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL858",
+   "name": "Otimizacao Linear e Nao-Linear",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL859",
+   "name": "Introdução à Program Linear",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL860",
+   "name": "Top Esp Sistemas de Controle",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL871",
+   "name": "Banco de Dados",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "EEL872",
+   "name": "Comp. Paralela e Distribuida",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL873",
+   "name": "Engenharia de Software",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "EEL874",
+   "name": "Inteligencia Artifical",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL875",
+   "name": "Internet e ArquiteturaTCP/IP",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "EEL876",
+   "name": "Microcomputadores",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL877",
+   "name": "Mod e Aval Desempenho de Redes",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL878",
+   "name": "Redes de Computadores I",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "EEL879",
+   "name": "Redes de Computadores II",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL880",
+   "name": "Top Esp em Sistemas Digitais",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL881",
+   "name": "Teoria da Computacao",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL882",
+   "name": "Computacao Grafica",
+   "credits": 4,
+   "hours": 75
+  },
+  {
+   "code": "EEL883",
+   "name": "Interface e Integr de Sistemas",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL884",
+   "name": "Eng Software Orient a Objetos",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL890",
+   "name": "Big-data",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL891",
+   "name": "Intro ao Aprendiz de Máquina",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL892",
+   "name": "Internet Nova Ger e Segu Redes",
+   "credits": 5,
+   "hours": 55
+  },
+  {
+   "code": "EEL911",
+   "name": "Teor Jogos Aplic à Tecn Inform",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL912",
+   "name": "Processamento Sinais de Audio",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL970",
+   "name": "Software para Smartphone",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEW016",
+   "name": "Capacitação em Normalização",
+   "credits": 2,
+   "hours": 30
+  },
+  {
+   "code": "EEW018",
+   "name": "Fund Metrol e Aval da Conformi",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEW515",
+   "name": "Tópicos Especiais Engenharia",
+   "credits": 2,
+   "hours": 30
+  },
+  {
+   "code": "FIS352",
+   "name": "Fís de Mat e Dispos Semicond",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "FIW487",
+   "name": "Top em Fisica Contemporanea II",
+   "credits": 4,
+   "hours": 60
+  }
+ ],
+ "restrictedG1": [
+  {
+   "code": "EEI202",
+   "name": "Humanidades e Ciencias Sociais",
+   "credits": 2,
+   "hours": 30
+  },
+  {
+   "code": "EEI206",
+   "name": "Historia da Tecnologia",
+   "credits": 2,
+   "hours": 30
+  },
+  {
+   "code": "EEI426",
+   "name": "Engenharia do Trabalho",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEI625",
+   "name": "Gestão de Projetos Solidários",
+   "credits": 3,
+   "hours": 45
+  },
+  {
+   "code": "EEL191",
+   "name": "Engenharia e Sociedade",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL192",
+   "name": "Evolucao da Ciencia",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL193",
+   "name": "O Trabalho do Futuro",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EEL212",
+   "name": "Metodologia da Pesquisa",
+   "credits": 2,
+   "hours": 30
+  },
+  {
+   "code": "EET100",
+   "name": "Tecnologia e Desenv Social",
+   "credits": 2,
+   "hours": 30
+  },
+  {
+   "code": "EEW215",
+   "name": "Tóp Esp História da Engenharia",
+   "credits": 2,
+   "hours": 30
+  },
+  {
+   "code": "EEW601",
+   "name": "Analise e Producao Textual",
+   "credits": 4,
+   "hours": 90
+  },
+  {
+   "code": "EEW602",
+   "name": "Evolucão Ciência e Engenharia",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "EQE040",
+   "name": "Introd Metodologia Científica",
+   "credits": 2,
+   "hours": 30
+  },
+  {
+   "code": "FCA218",
+   "name": "Antropologia Cultural",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "FCB618",
+   "name": "Sociedade e Direito",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "FCF108",
+   "name": "Ética I",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "FCF243",
+   "name": "Filosofia da Ciencia I EE",
+   "credits": 2,
+   "hours": 30
+  },
+  {
+   "code": "FCF245",
+   "name": "Filosofia da Natureza I EE",
+   "credits": 2,
+   "hours": 30
+  },
+  {
+   "code": "FCF354",
+   "name": "Epist e Hist das Ciencias I EE",
+   "credits": 2,
+   "hours": 30
+  },
+  {
+   "code": "FCF362",
+   "name": "Estética I",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "FCF654",
+   "name": "Hist da Filos no Brasil I",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "FCP104",
+   "name": "Introdução à Ciência Política",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "FCP636",
+   "name": "Teoria Política Contemporânea",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "FCP645",
+   "name": "Instituicoes Polit Brasileiras",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "FCP670",
+   "name": "Crises da Realidade Brasileira",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "IHI056",
+   "name": "Historiografia Brasileira II",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "IHI098",
+   "name": "Movimento Operário no Brasil",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "IHI101",
+   "name": "História Social da Arte I",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "IHI106",
+   "name": "Top Esp em Hist do Brasil III",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "IHI143",
+   "name": "Top Esp em Historia Moderna II",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "LEB599",
+   "name": "Est da Líng Bras de Sinais I",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "PRU110",
+   "name": "Ciências Soc Gestão Pública I",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "PRU111",
+   "name": "Teorias do Planejamento",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "PRU231",
+   "name": "Formação Econ Soc Brasileira",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "PRU240",
+   "name": "Política e Planej Ambiental",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "PRU242",
+   "name": "Políticas Sociais",
+   "credits": 4,
+   "hours": 60
+  },
+  {
+   "code": "PRU352",
+   "name": "Ética do Setor Público",
+   "credits": 4,
+   "hours": 60
+  }
+ ],
+ "ace": [
+  {
+   "code": "EEW002",
+   "name": "Sociedade de Debates I",
+   "hours": 30
+  },
+  {
+   "code": "EEW003",
+   "name": "Sociedade de Debates II",
+   "hours": 30
+  },
+  {
+   "code": "EEWE60",
+   "name": "Iniciação à Extensão - Eec",
+   "hours": 45
+  },
+  {
+   "code": "EEWK01",
+   "name": "Iniciação Científica I",
+   "hours": 180
+  },
+  {
+   "code": "EEWK02",
+   "name": "Iniciação Científica II",
+   "hours": 180
+  },
+  {
+   "code": "EEWK03",
+   "name": "Iniciação Científica III",
+   "hours": 180
+  },
+  {
+   "code": "EEWU21",
+   "name": "Estágio Não-obrigatório I",
+   "hours": 180
+  },
+  {
+   "code": "EEWU22",
+   "name": "Estágio Não-obrigatório II",
+   "hours": 180
+  },
+  {
+   "code": "EEWU23",
+   "name": "Estágio Não-obrigatório III",
+   "hours": 90
+  },
+  {
+   "code": "EEWX03",
+   "name": "Participação em Eventos I",
+   "hours": 45
+  },
+  {
+   "code": "EEWX04",
+   "name": "Participação em Eventos II",
+   "hours": 45
+  },
+  {
+   "code": "EEWX05",
+   "name": "Participação em Eventos III",
+   "hours": 15
+  },
+  {
+   "code": "EEWX06",
+   "name": "Projeto Cultural I",
+   "hours": 180
+  },
+  {
+   "code": "EEWX07",
+   "name": "Projeto Cultural II",
+   "hours": 90
+  },
+  {
+   "code": "EEWX08",
+   "name": "Part em Atividade Cult I",
+   "hours": 90
+  },
+  {
+   "code": "EEWX09",
+   "name": "Part em Atividade Cult II",
+   "hours": 60
+  },
+  {
+   "code": "EEWX10",
+   "name": "Part em Atividade Cult III",
+   "hours": 15
+  },
+  {
+   "code": "EEWX11",
+   "name": "Competição Esportiva I",
+   "hours": 500
+  },
+  {
+   "code": "EEWX12",
+   "name": "Partic em Atividade Esport I",
+   "hours": 45
+  },
+  {
+   "code": "EEWX13",
+   "name": "Partic em Atividade Esport II",
+   "hours": 45
+  },
+  {
+   "code": "EEWX14",
+   "name": "Partic em Atividade Esport III",
+   "hours": 15
+  },
+  {
+   "code": "EEWX15",
+   "name": "Grupo de Estudo I",
+   "hours": 120
+  },
+  {
+   "code": "EEWX16",
+   "name": "Grupo de Estudo II",
+   "hours": 90
+  },
+  {
+   "code": "EEWX17",
+   "name": "Grupo de Estudo III",
+   "hours": 60
+  },
+  {
+   "code": "EEWX21",
+   "name": "Atividade de Intercâmbio I",
+   "hours": 45
+  },
+  {
+   "code": "EEWX22",
+   "name": "Atividade de Intercâmbio II",
+   "hours": 45
+  },
+  {
+   "code": "EEWX23",
+   "name": "Mesário Voluntário",
+   "hours": 45
+  },
+  {
+   "code": "EEWX24",
+   "name": "Atividade de Intercâmbio III",
+   "hours": 30
+  },
+  {
+   "code": "EEWX31",
+   "name": "Trabalhos Comunitários I",
+   "hours": 90
+  },
+  {
+   "code": "EEWX32",
+   "name": "Trabalhos Comunitários II",
+   "hours": 45
+  },
+  {
+   "code": "EEWX33",
+   "name": "Trabalhos Comunitários III",
+   "hours": 45
+  },
+  {
+   "code": "EEWX34",
+   "name": "Acessibilidade I",
+   "hours": 30
+  },
+  {
+   "code": "EEWX35",
+   "name": "Acessibilidade II",
+   "hours": 60
+  },
+  {
+   "code": "EEWX36",
+   "name": "Acessibilidade III",
+   "hours": 180
+  },
+  {
+   "code": "EEWX37",
+   "name": "Acessibilidade IV",
+   "hours": 180
+  },
+  {
+   "code": "EEWX38",
+   "name": "Acessibilidade V",
+   "hours": 180
+  },
+  {
+   "code": "EEWX39",
+   "name": "Acessibilidade VI",
+   "hours": 180
+  },
+  {
+   "code": "EEWX40",
+   "name": "Acessibilidade VII",
+   "hours": 45
+  },
+  {
+   "code": "EEWX51",
+   "name": "Adm de Empresas Júnior I",
+   "hours": 180
+  },
+  {
+   "code": "EEWX52",
+   "name": "Adm de Empresas Júnior II",
+   "hours": 180
+  },
+  {
+   "code": "EEWX53",
+   "name": "Adm de Empresas Júnior III",
+   "hours": 90
+  },
+  {
+   "code": "EEWY01",
+   "name": "Equipe de Competição I",
+   "hours": 180
+  },
+  {
+   "code": "EEWY02",
+   "name": "Equipe de Competição II",
+   "hours": 180
+  },
+  {
+   "code": "EEWY03",
+   "name": "Equipe de Competição III",
+   "hours": 180
+  },
+  {
+   "code": "EEWY21",
+   "name": "Monitoria I",
+   "hours": 270
+  },
+  {
+   "code": "EEWY22",
+   "name": "Monitoria II",
+   "hours": 180
+  },
+  {
+   "code": "EEWY23",
+   "name": "Monitoria III",
+   "hours": 90
+  },
+  {
+   "code": "EEWY31",
+   "name": "Viagens/visitas Técnicas I",
+   "hours": 15
+  },
+  {
+   "code": "EEWY32",
+   "name": "Viagens/visitas Técnicas II",
+   "hours": 15
+  },
+  {
+   "code": "EEWZ58",
+   "name": "Ativ Curricular Extensão - Eco",
+   "hours": 400
+  }
+ ]
+}

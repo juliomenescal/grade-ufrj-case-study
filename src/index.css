@@ -1,0 +1,604 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+/* telas baixas (ex.: iPhone na horizontal): prioriza a área da grade */
+@custom-variant short (@media (max-height: 500px));
+/* menu lateral expandido (só há largura para isso a partir de 1280px); sem esta variante, o estilo é o do menu recolhido */
+@custom-variant menu-open {
+  @media (min-width: 1280px) {
+    :root:not([data-menu='mini']) & {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+}
+
+/* ───────────── Design tokens (fonte única de cores, sombras e raios) ───────────── */
+:root {
+  color-scheme: light;
+  /* marca (extraída do ícone oficial atualizado: roxo profundo + orquídea) */
+  --brand-deep: #130228;
+  --brand-dark: #32025f;
+  --brand-violet: #6a1fb0;
+  --brand-purple: #8b2fc9;
+  --brand-bright: #b83ddf;
+  --brand-orchid: #d946ef;
+  --brand-lavender: #f1dff6;
+  --brand-gradient: linear-gradient(135deg, #6a1fb0 0%, #8b2fc9 50%, #a535d6 100%);
+
+  --background: #faf7fd;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-2: #f4ecfa;
+  --text-primary: #1e1230;
+  --text-secondary: #6b6478;
+  --border: #eadff3;
+  --primary: #8b2fc9;
+  --primary-hover: #7e22b8;
+  --primary-fg: #ffffff;
+  --primary-muted: #f3e3fb;
+  --primary-text: #7e22b8;
+  --shadow-card: 0 1px 2px rgba(30, 18, 48, 0.05), 0 1px 3px rgba(30, 18, 48, 0.04);
+  --radius-card: 1rem;
+  --border-strong: #d6c0e6;
+  --wash: #faf5fd;
+  --seg-on: var(--surface);
+  /* opções dos menus: véu roxo sobre --surface-elevated, medido em cada tema (ver .opt) */
+  --opt-hover: rgb(139 47 201 / 0.1);
+  --opt-press: rgb(139 47 201 / 0.15);
+  --opt-on: rgb(139 47 201 / 0.19);
+  --opt-on-hover: rgb(139 47 201 / 0.26);
+  --opt-on-text: #7e22b8;
+  --glow-max: 9%;
+  /* luz do cursor por identidade do cartão (data-luz): cor e intensidade no centro */
+  /* dissipação: fração da intensidade a 10%, 20%… 90% do raio. Sobre fundo claro um miolo largo pareceria um disco */
+  --luz-10: 0.934;
+  --luz-20: 0.83;
+  --luz-30: 0.708;
+  --luz-40: 0.579;
+  --luz-50: 0.449;
+  --luz-60: 0.323;
+  --luz-70: 0.208;
+  --luz-80: 0.109;
+  --luz-90: 0.0354;
+  --luz-marca: #e04dff;
+  --luz-marca-max: 20%;
+  --luz-aprovada: #00e85f;
+  --luz-aprovada-max: 34%;
+  --luz-planejada: #2f86ff;
+  --luz-planejada-max: 17%;
+  --luz-cursando: #ffe000;
+  --luz-cursando-max: 42%;
+  --luz-reprovada: #ff4056;
+  --luz-reprovada-max: 27%;
+  --luz-neutra: #b45cff;
+  --luz-neutra-max: 15%;
+  /* ritmo único das microinterações */
+  --ease: 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* estados acadêmicos (semânticos — nunca roxo) */
+  --st-approved: #22c55e;
+  --st-approved-bg: #effcf3;
+  --st-approved-border: #4ade80;
+  --st-approved-fg: #14532d;
+  --st-approved-chip: #15803d;
+  --st-approved-chip-fg: #ffffff;
+  --st-progress: #eab308;
+  --st-progress-bg: #fefbe8;
+  --st-progress-border: #eab308;
+  --st-progress-fg: #5c3d03;
+  --st-progress-chip: #eab308;
+  --st-progress-chip-fg: #3b2a02;
+  --st-planned: #3b82f6;
+  --st-planned-bg: #eff5ff;
+  --st-planned-border: #60a5fa;
+  --st-planned-fg: #172f6b;
+  --st-planned-chip: #2563eb;
+  --st-planned-chip-fg: #ffffff;
+  --st-failed: #ef4444;
+  --st-failed-bg: #fef2f2;
+  --st-failed-border: #f87171;
+  --st-failed-fg: #7f1d1d;
+  --st-failed-chip: #dc2626;
+  --st-failed-chip-fg: #ffffff;
+  --st-pending: #94a3b8;
+  --st-pending-bg: #ffffff;
+  --st-pending-border: #d6d0e2;
+  --st-pending-fg: #1e1230;
+  --st-pending-chip: #e7e3ef;
+  --st-pending-chip-fg: #4a4358;
+
+  --st-approved-text: #14753a;
+  --st-progress-text: #a16207;
+  --st-planned-text: #1d4ed8;
+  --st-failed-text: #b91c1c;
+
+  /* setas da grade */
+  --edge-ok: #17984a; /* setas: pelo menos 3:1 sobre qualquer faixa da grade */
+  --edge-pending: #877f99;
+  --edge-co: #cc3ae2;
+  --edge-focus: #8b2fc9;
+
+  /* compatibilidade com nomes antigos */
+  --bg: var(--background);
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+}
+.dark {
+  color-scheme: dark;
+  --background: #11061f;
+  --surface: #1c0f2e;
+  --surface-elevated: #24143a;
+  --surface-2: #27143b;
+  --text-primary: #f7f2ff;
+  --text-secondary: #b9a9cf;
+  --border: #3a2550;
+  --primary: #9b30d0;
+  --primary-hover: #a535d6;
+  --primary-fg: #ffffff;
+  --primary-muted: #2e1442;
+  --primary-text: #d28af2;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --border-strong: #573a75;
+  --wash: #251539;
+  --seg-on: #40295a;
+  --opt-hover: rgb(192 123 255 / 0.17);
+  --opt-press: rgb(192 123 255 / 0.24);
+  --opt-on: rgb(192 123 255 / 0.27);
+  --opt-on-hover: rgb(192 123 255 / 0.35);
+  --opt-on-text: #e3b3f8;
+  --glow-max: 16%;
+  /* sobre fundo escuro o miolo pode ser mais largo */
+  --luz-10: 0.973;
+  --luz-20: 0.896;
+  --luz-30: 0.778;
+  --luz-40: 0.63;
+  --luz-50: 0.47;
+  --luz-60: 0.314;
+  --luz-70: 0.179;
+  --luz-80: 0.0773;
+  --luz-90: 0.0175;
+  --luz-marca: #e02bff;
+  --luz-marca-max: 28%;
+  --luz-aprovada: #00ff6e;
+  --luz-aprovada-max: 26%;
+  --luz-planejada: #3b9dff;
+  --luz-planejada-max: 20%;
+  --luz-cursando: #ffd000;
+  --luz-cursando-max: 22%;
+  --luz-reprovada: #ff2440;
+  --luz-reprovada-max: 28%;
+  --luz-neutra: #b44dff;
+  --luz-neutra-max: 22%;
+
+  --st-approved-bg: #0f2a1c;
+  --st-approved-border: #22c55e;
+  --st-approved-fg: #dcfce7;
+  --st-approved-chip: #22c55e;
+  --st-approved-chip-fg: #052e16;
+  --st-progress-bg: #2b230a;
+  --st-progress-border: #eab308;
+  --st-progress-fg: #fef9c3;
+  --st-progress-chip: #eab308;
+  --st-progress-chip-fg: #2b1d00;
+  --st-planned-bg: #111f3d;
+  --st-planned-border: #3b82f6;
+  --st-planned-fg: #dbeafe;
+  --st-planned-chip: #2563eb;
+  --st-planned-chip-fg: #ffffff;
+  --st-failed-bg: #331018;
+  --st-failed-border: #ef4444;
+  --st-failed-fg: #fee2e2;
+  --st-failed-chip: #dc2626;
+  --st-failed-chip-fg: #ffffff;
+  --st-pending-bg: #1b112b;
+  --st-pending-border: #3d2d52;
+  --st-pending-fg: #ebe6f5;
+  --st-pending-chip: #2f2242;
+  --st-pending-chip-fg: #cfc5de;
+
+  --st-approved-text: #4ade80;
+  --st-progress-text: #facc15;
+  --st-planned-text: #60a5fa;
+  --st-failed-text: #f87171;
+
+  --edge-ok: #4ade80;
+  --edge-pending: #7f6f99;
+  --edge-co: #e879f9;
+  --edge-focus: #d28af2;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+/* na camada de componentes: utilitários (hover:, focus:, cores de estado) sempre prevalecem sobre estas classes */
+@layer components {
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+.brand-gradient {
+  background-image: var(--brand-gradient);
+}
+.text-primary-brand {
+  color: var(--primary-text);
+}
+.muted {
+  color: var(--muted);
+}
+/* campos numéricos com as setas do app (ui/campos.tsx) no lugar das nativas */
+.sem-setas {
+  appearance: textfield;
+}
+.sem-setas::-webkit-inner-spin-button,
+.sem-setas::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.hairline {
+  border-color: var(--border);
+}
+
+/* ── Microinterações ── só cor, borda e uma redução mínima ao pressionar: nada muda de lugar */
+.press,
+.press-row {
+  transition:
+    background-color var(--ease),
+    border-color var(--ease),
+    color var(--ease),
+    box-shadow var(--ease),
+    filter var(--ease),
+    transform var(--ease);
+}
+.press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.press-row:active:not(:disabled) {
+  background-color: var(--primary-muted);
+}
+/* opção de menu (SelectMenu): data-active = sob o cursor ou no teclado; a selecionada tem véu mais forte, texto roxo e ✓ */
+.opt {
+  transition: background-color 90ms ease-out;
+}
+.opt[data-active] {
+  background-color: var(--opt-hover);
+}
+.opt:active {
+  background-color: var(--opt-press);
+}
+.opt[aria-selected='true'] {
+  background-color: var(--opt-on);
+  color: var(--opt-on-text);
+}
+.opt[aria-selected='true']:is([data-active], :active) {
+  background-color: var(--opt-on-hover);
+}
+@media (hover: hover) {
+  .lift:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    background-color: var(--wash);
+  }
+}
+}
+
+/* Luz do cursor (indicadores): repinta só o fundo do cartão sob o mouse. As posições vêm de trackLight (ui/kit),
+   direto no elemento, sem renderizar o React. Não existe em telas de toque nem com movimento reduzido. */
+@property --mx {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --my {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --glow {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spot {
+    background-image: radial-gradient(220px circle at var(--mx) var(--my), color-mix(in srgb, var(--brand-bright) var(--glow), transparent), transparent);
+    transition:
+      --glow 0.2s ease,
+      translate 0.15s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .spot:hover {
+    --glow: var(--glow-max);
+  }
+  /* a luz acompanha a identidade do cartão inteiro (não a de barras ou selos dentro dele). Sem data-luz fica a luz
+     original: é o caso dos indicadores da Minha Grade */
+  .spot[data-luz] {
+    /* dissipação contínua (--luz-10 a --luz-90, por tema): sem ponta no centro, quina no meio ou corte na borda, que
+       pareciam círculos concêntricos. Mesmo raio, pico e quantidade de luz da curva anterior, de três retas */
+    background-image: radial-gradient(
+      280px circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--luz) var(--glow), transparent),
+      color-mix(in srgb, var(--luz) calc(var(--glow) * var(--luz-10)), transparent) 10%,
+      color-mix(in srgb, var(--luz) calc(var(--glow) * var(--luz-20)), transparent) 20%,
+      color-mix(in srgb, var(--luz) calc(var(--glow) * var(--luz-30)), transparent) 30%,
+      color-mix(in srgb, var(--luz) calc(var(--glow) * var(--luz-40)), transparent) 40%,
+      color-mix(in srgb, var(--luz) calc(var(--glow) * var(--luz-50)), transparent) 50%,
+      color-mix(in srgb, var(--luz) calc(var(--glow) * var(--luz-60)), transparent) 60%,
+      color-mix(in srgb, var(--luz) calc(var(--glow) * var(--luz-70)), transparent) 70%,
+      color-mix(in srgb, var(--luz) calc(var(--glow) * var(--luz-80)), transparent) 80%,
+      color-mix(in srgb, var(--luz) calc(var(--glow) * var(--luz-90)), transparent) 90%,
+      transparent
+    );
+    /* acende rápido e apaga um pouco mais devagar */
+    transition-duration: 0.34s, 0.15s, 0.15s, 0.15s, 0.15s;
+    transition-timing-function: cubic-bezier(0.35, 0, 0.25, 1), ease, ease, ease, ease;
+  }
+  .spot[data-luz]:hover {
+    transition-duration: 0.22s, 0.15s, 0.15s, 0.15s, 0.15s;
+    transition-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1), ease, ease, ease, ease;
+  }
+  /* sob a luz, os textos de apoio ganham contraste para a cor poder ser viva sem prejudicar a leitura */
+  .spot[data-luz]:hover {
+    --muted: var(--text-secondary);
+    --text-secondary: #4e475b;
+    --st-approved-text: #0f5f2e;
+    --st-progress-text: #854d0e;
+    --st-failed-text: #991b1b;
+  }
+  .dark .spot[data-luz]:hover {
+    --text-secondary: #d0c5e1;
+    --st-approved-text: #4ade80;
+    --st-progress-text: #facc15;
+    --primary-text: #dda4f6;
+    --st-planned-text: #93c5fd;
+    --st-failed-text: #fca5a5;
+  }
+  .spot[data-luz='marca'] {
+    --luz: var(--luz-marca);
+    --glow-max: var(--luz-marca-max);
+  }
+  .spot[data-luz='aprovada'] {
+    --luz: var(--luz-aprovada);
+    --glow-max: var(--luz-aprovada-max);
+  }
+  .spot[data-luz='planejada'] {
+    --luz: var(--luz-planejada);
+    --glow-max: var(--luz-planejada-max);
+  }
+  .spot[data-luz='cursando'] {
+    --luz: var(--luz-cursando);
+    --glow-max: var(--luz-cursando-max);
+  }
+  .spot[data-luz='reprovada'] {
+    --luz: var(--luz-reprovada);
+    --glow-max: var(--luz-reprovada-max);
+  }
+  .spot[data-luz='neutra'] {
+    --luz: var(--luz-neutra);
+    --glow-max: var(--luz-neutra-max);
+  }
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Menu lateral ── larguras em ui/menu.ts */
+.sidebar {
+  width: 68px;
+}
+/* só o painel anima a largura; o espaço que ele ocupa na página muda de uma vez (ver Sidebar.tsx) */
+nav.sidebar {
+  transition: width 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@media (min-width: 1280px) {
+  :root:not([data-menu='mini']) .sidebar {
+    width: 240px;
+  }
+}
+/* a grade cresce no mesmo ritmo do menu */
+.grid-resizing {
+  transition: transform 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+/* dica ao lado do ícone: mouse ou foco do teclado, só com o menu recolhido */
+.tip {
+  position: relative;
+}
+.tip::after {
+  content: attr(data-tip);
+  content: attr(data-tip) / '';
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  z-index: 1;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--brand-deep);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(19, 2, 40, 0.18);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-4px, -50%);
+  transition:
+    opacity 120ms ease-out,
+    transform 120ms ease-out,
+    visibility 120ms;
+}
+.dark .tip::after {
+  border-color: var(--border-strong);
+  background: var(--surface-elevated);
+}
+.tip:has(:focus-visible)::after {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+@media (hover: hover) {
+  .tip:hover::after {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+@media (min-width: 1280px) {
+  :root:not([data-menu='mini']) .tip::after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav.sidebar,
+  .grid-resizing,
+  .tip::after {
+    transition: none;
+  }
+}
+
+/* rolagem discreta */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 40%, transparent) transparent;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes panel-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes menu-in {
+  from {
+    transform: scale(0.97);
+    opacity: 0;
+  }
+}
+.anim-menu {
+  animation: menu-in 0.13s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes theme-in {
+  from {
+    transform: rotate(-60deg) scale(0.6);
+    opacity: 0;
+  }
+}
+.anim-theme {
+  animation: theme-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* iOS Safari amplia a página ao focar campos com fonte < 16px */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='file']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+.anim-sheet {
+  animation: sheet-up 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-panel {
+  animation: panel-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-fade {
+  animation: fade-in 0.15s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-sheet,
+  .anim-panel,
+  .anim-fade,
+  .anim-menu,
+  .anim-theme {
+    animation: none;
+  }
+  .press:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/*
+ * Áreas seguras (iOS) centralizadas: usadas SOMENTE pelo cabeçalho e pela barra inferior fixos do celular.
+ * --app-top: encosta o cabeçalho logo abaixo da barra de status/Dynamic Island aproveitando a folga que o
+ *   próprio inset já inclui (8px), mas nunca menos que a barra de status clássica (20px) quando o inset é pequeno.
+ * --app-bottom: aproxima a navegação do indicador de início sem sobrepor (o indicador ocupa ~13px inferiores).
+ * Sem inset (desktop/Android sem recorte) ambos valem 0.
+ */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* só valem com o iPhone deitado: tiram o conteúdo de trás da Dynamic Island */
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --app-top: max(calc(var(--safe-top) - 8px), min(var(--safe-top), 20px));
+  --edge-ramp: 0px;
+  --app-bottom: max(calc(var(--safe-bottom) - 14px), min(var(--safe-bottom), 8px));
+  --header-h: calc(var(--app-top) + 50px);
+  --nav-h: calc(var(--app-bottom) + 53px);
+}
+/* tela baixa (iPhone deitado): barras mais finas devolvem altura à grade */
+@media (max-height: 500px) {
+  :root {
+    --header-h: calc(var(--app-top) + 44px);
+    --nav-h: calc(var(--app-bottom) + 40px);
+  }
+}
+
+/*
+ * PWA instalado no iOS 26+: o sistema aplica o "scroll edge effect" (Liquid Glass) — um desfoque em rampa que
+ * começa na barra de status e avança ~40pt para baixo, POR CIMA do conteúdo web (opacidade/z-index não evitam).
+ * Solução: faixa sólida (o próprio fundo do cabeçalho) cobrindo a barra de status + a rampa, e o conteúdo do
+ * cabeçalho começando abaixo dela. 36, 28 e 24px validados nítidos no iPhone 14 Pro físico; 16px a pedido (subir mais a
+ * tela), A CONFIRMAR no aparelho: se o topo do nome ficar borrado, voltar a 24px. A faixa acompanha a barra de status
+ * (min com o inset): sem ela, como no iPhone deitado, não há rampa a cobrir e o valor é 0. Só no iOS em modo standalone (@supports -webkit-touch-callout é exclusivo do WebKit iOS);
+ * Safari aberto como site, Android e desktop continuam exatamente como antes.
+ */
+@media (display-mode: standalone) {
+  @supports (-webkit-touch-callout: none) {
+    :root {
+      --edge-ramp: min(16px, var(--safe-top));
+      --app-top: calc(var(--safe-top) + var(--edge-ramp));
+    }
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+}

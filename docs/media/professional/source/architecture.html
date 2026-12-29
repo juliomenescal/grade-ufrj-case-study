@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>Grade UFRJ · software architecture</title><link rel="stylesheet" href="shared.css">
+<style>
+body { width: 1600px; height: 920px; padding: 54px 72px }
+h1 { font-size: 50px } .sub { font-size: 24px; margin-top: 8px }
+main { display: grid; grid-template-columns: 980px 1fr; gap: 0 76px; margin-top: 38px }
+.stack { display: grid; gap: 34px } .card { padding: 20px 26px; position: relative }
+h2 { font-size: 25px; font-weight: 620; letter-spacing: -0.015em } p { font-size: 19px; line-height: 1.4; margin-top: 3px }
+.tag { float: right; font-size: 17px; color: #d8b5f5; margin-top: 5px }
+.engine { background: linear-gradient(135deg, #4b1487, #6a1fb0); border-color: #a45fdc } .engine .muted { color: #e6d6f7 }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 15px } .grid div { background: rgb(15 4 32 / 0.5); border-radius: 13px; padding: 13px 15px }
+h3 { font-size: 19px; font-weight: 620 } .grid p { font-size: 16.5px; line-height: 1.35; color: #e0d2f0 }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px } .two .card { padding-bottom: 22px }
+.down::after { content: ''; position: absolute; left: 50%; bottom: -28px; width: 2px; height: 20px; background: #a98bd0 } .down::before { content: ''; position: absolute; left: calc(50% - 5px); bottom: -31px; border: 6px solid transparent; border-top-color: #a98bd0; border-bottom: 0 }
+.cloud { border: 2px dashed #7a5ba3; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 34px; align-self: end; position: relative }
+.cloud > p:first-child { font-size: 18px; margin: 0 } .cloud ul { list-style: none; padding: 0; margin-top: 8px } li { font-size: 18.5px; line-height: 1.65 } li::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 9px; background: var(--orchid); margin: 0 11px 3px 0 }
+.link { position: absolute; left: -76px; bottom: 74px; width: 74px } footer { font-size: 17px; margin-top: 26px }
+</style>
+<header><h1>Software architecture</h1><p class="sub">Academic rules are pure functions. The app works offline; the cloud is optional.</p></header>
+<main>
+  <div class="stack">
+    <section class="card down"><span class="tag">React 18 · TypeScript</span><h2>Interface</h2><p class="muted">Curriculum grid, planning, electives, activities, progress and scenario simulator</p></section>
+    <section class="card down"><span class="tag">Store · reducer · undo</span><h2>State management</h2><p class="muted">Each action has a contract: changes outside its declared effects are rejected</p></section>
+    <section class="card engine down"><span class="tag" style="color:#f3e3fb">Pure TypeScript</span><h2>Academic engine</h2>
+      <div class="grid"><div><h3>Curriculum graph</h3><p id="g"></p></div><div><h3>Critical path</h3><p>Topological order, then forward and backward passes</p></div><div><h3>Requirements</h3><p>Credits, hours, electives and GPA</p></div><div><h3>Planning</h3><p>Availability, pace and what-if scenarios</p></div></div>
+    </section>
+    <div class="two">
+      <section class="card"><span class="tag">Service worker</span><h2>PWA, offline-first</h2><p class="muted">Opens from cache; a new version applies only when fully downloaded</p></section>
+      <section class="card"><span class="tag">localStorage</span><h2>Local persistence</h2><p class="muted">State and pending changes saved together, validated on every opening</p></section>
+    </div>
+  </div>
+  <aside class="cloud"><p class="muted">Optional: requires your own project</p>
+    <svg class="link" height="24" viewBox="0 0 74 24"><path d="M10 12H64M16 6L9 12L16 18M58 6L65 12L58 18" fill="none" stroke="#a98bd0" stroke-width="2" stroke-dasharray="none"/></svg>
+    <section class="card down"><h2>Sync engine</h2><ul><li>Revision control</li><li>Declared differences</li><li>Conflicts decided by the user</li></ul></section>
+    <section class="card"><span class="tag">Supabase</span><h2>PostgreSQL</h2><ul><li>Authentication</li><li>Row-level security</li><li>Independent write guard</li><li>Protected version history</li></ul></section>
+  </aside>
+</main>
+<script src="data.js"></script><script>document.getElementById('g').textContent = `${DATA.graph.vertices} mandatory courses as a directed acyclic graph`</script>

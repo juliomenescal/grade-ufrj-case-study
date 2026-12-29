@@ -1,0 +1,4 @@
+# quebras de linha determinísticas (o hash da CSP do script inline depende dos bytes)
+* text=auto eol=lf
+*.png binary
+*.ico binary

@@ -1,0 +1,23 @@
+/* Same palette and type as the app (src/index.css, dark theme). */
+:root { --bg: #0e0420; --surface: #1c0f2e; --surface-2: #27163d; --border: #3d2a58; --text: #f5f3ff; --muted: #b9adca; --violet: #8b2fc9; --orchid: #e07bff; }
+/* Academic states: border, text and chip are the app's dark-theme tokens (--st-*); fills are slightly more vivid for small sizes. */
+.st { background: var(--b); border-color: var(--c) !important; color: var(--f); }
+.aprovada { --b: #0f3d24; --c: #22c55e; --f: #dcfce7; --chip: #22c55e; --chip-f: #052e16; }
+.cursando { --b: #453506; --c: #eab308; --f: #fef9c3; --chip: #eab308; --chip-f: #2b1d00; }
+.planejada { --b: #14306b; --c: #3b82f6; --f: #dbeafe; --chip: #2563eb; --chip-f: #fff; }
+.reprovada { --b: #571520; --c: #ef4444; --f: #fee2e2; --chip: #dc2626; --chip-f: #fff; }
+.pendente { --b: #1f1432; --c: #57427a; --f: #ebe6f5; --chip: #3a2a52; --chip-f: #d8cee8; }
+.chip { background: var(--chip); color: var(--chip-f); border-radius: 99px; font: 650 12px 'Segoe UI', sans-serif; padding: 2px 8px 3px; float: right; opacity: 1; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: 'Segoe UI Variable Text', 'Segoe UI', -apple-system, Inter, Roboto, sans-serif; color: var(--text); background: var(--bg); overflow: hidden; position: relative; }
+/* Aurora Wave: the artwork used by the app */
+body::before { content: ''; position: absolute; inset: -12% -30% -12% -10%; background: url('../../../../src/ui/onda-escura.svg') 0 0 / 100% 100%; filter: blur(8px) saturate(1.1) brightness(1.12); }
+body > * { position: relative; }
+h1 { font-weight: 650; letter-spacing: -0.03em; line-height: 1.05; }
+.sub { color: #d9c9ee; letter-spacing: -0.01em; }
+.window { position: absolute; border-radius: 20px; overflow: hidden; border: 1px solid #56407a; box-shadow: 0 40px 90px rgb(5 0 15 / 0.65), 0 8px 24px rgb(5 0 15 / 0.5); }
+.window img { display: block; width: 100%; }
+.phone { position: absolute; border-radius: 44px; padding: 10px; background: #07020f; border: 1.5px solid #6a5390; box-shadow: 0 40px 80px rgb(5 0 15 / 0.75), 0 6px 20px rgb(5 0 15 / 0.6); }
+.phone img { display: block; width: 100%; border-radius: 34px; }
+.card { background: rgb(28 15 46 / 0.92); border: 1px solid var(--border); border-radius: 18px; }
+.muted { color: var(--muted); }

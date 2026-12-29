@@ -1,0 +1,17 @@
+{
+ "boaDate": "",
+ "approved": {},
+ "enrolled": [],
+ "occurrences": {},
+ "failures": [],
+ "nonExplicit": [],
+ "summary": {
+  "completedPeriods": 0,
+  "maxPeriods": 15,
+  "cr": 0,
+  "credits": 0,
+  "hours": 0,
+  "extensionHours": 0
+ },
+ "drawers": {}
+}

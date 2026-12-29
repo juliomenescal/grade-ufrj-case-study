@@ -1,0 +1,73 @@
+{
+ "boaDate": "2099-01-01",
+ "approved": {
+  "EEL170": 6.66,
+  "FIS111": 6.66,
+  "FIT112": 6.66,
+  "IQG111": 6.66,
+  "MAC118": 6.66,
+  "EEH210": 6.66,
+  "EEL270": 6.66,
+  "EEL280": 6.66,
+  "FIS121": 6.66,
+  "FIT122": 6.66,
+  "MAC128": 6.66,
+  "MAE125": 6.66,
+  "EEL350": 6.66,
+  "MAC238": 6.66,
+  "EEL833": 6.66,
+  "EEL832": 6.66,
+  "EEI206": 6.66
+ },
+ "enrolled": [
+  "EEL420",
+  "FIM230",
+  "EEL480",
+  "EEL831",
+  "EEWX11"
+ ],
+ "occurrences": {
+  "EEL831": "Ocorrência fictícia"
+ },
+ "failures": [
+  {
+   "code": "EEL356",
+   "name": "Métodos Matemáticos",
+   "term": "2098/1"
+  },
+  {
+   "code": "MAC238",
+   "name": "Cálculo III",
+   "term": "2097/2"
+  },
+  {
+   "code": "ZZZ999",
+   "name": "Disciplina Fictícia",
+   "term": "2097/1"
+  }
+ ],
+ "nonExplicit": [
+  {
+   "code": "SIN001",
+   "name": "Atividade Fictícia",
+   "credits": 4,
+   "hours": 60,
+   "grade": 6.66
+  }
+ ],
+ "summary": {
+  "completedPeriods": 4,
+  "maxPeriods": 15,
+  "cr": 6.66,
+  "credits": 68,
+  "hours": 1095,
+  "extensionHours": 0
+ },
+ "drawers": {
+  "EEL833": "condicionada-8",
+  "EEL832": "condicionada-8",
+  "EEL831": "condicionada-9",
+  "EEI206": "restrita-1",
+  "SIN001": "livre-9"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "description": "Estudante FICTÍCIO da demonstração. Nenhuma nota, semestre ou escolha corresponde a uma pessoa real. O CR não é informado: é calculado pelo aplicativo.",
+ "boaDate": "2025-03-01",
+ "currentTerm": "2025/1",
+ "approved": {
+  "EEL170": 8.4, "MAC118": 6.7, "FIT112": 7.3, "FIS111": 9.1, "IQG111": 7.8,
+  "EEL270": 8.9, "MAC128": 7.1, "FIT122": 6.9, "FIS121": 8.6, "EEL280": 9.3, "MAE125": 8.2, "EEH210": 9.4,
+  "MAC238": 7.4, "EEL356": 7.7, "EEG105": 8.8, "EEL470": 9.6, "FIN231": 8.5, "FCF362": 9.1,
+  "FIM230": 6.8, "EEL350": 6.4, "EEL480": 8.7, "EEL580": 9.2, "EEL670": 9.5, "EEL882": 9.6,
+  "FIM240": 7.2, "FIN241": 8.9, "EEL555": 7.6, "EEL630": 8.1, "EEL660": 7.9, "EEL811": 8.6, "COS600": 9.3,
+  "EEL315": 8.3, "EEL640": 7.3, "EEL760": 7.7, "EEL770": 9.1
+ },
+ "approvedTerms": {
+  "EEL170": "2022/1", "MAC118": "2022/1", "FIT112": "2022/1", "FIS111": "2022/1", "IQG111": "2022/1", "DEM001": "2022/1",
+  "EEL270": "2022/2", "MAC128": "2022/2", "FIT122": "2022/2", "FIS121": "2022/2", "EEL280": "2022/2", "MAE125": "2022/2", "EEH210": "2022/2",
+  "MAC238": "2023/1", "EEL356": "2023/1", "EEG105": "2023/1", "EEL470": "2023/1", "FIN231": "2023/1", "FCF362": "2023/1",
+  "FIM230": "2023/2", "EEL350": "2023/2", "EEL480": "2023/2", "EEL580": "2023/2", "EEL670": "2023/2", "EEL882": "2023/2",
+  "FIM240": "2024/1", "FIN241": "2024/1", "EEL555": "2024/1", "EEL630": "2024/1", "EEL660": "2024/1", "EEL811": "2024/1", "COS600": "2024/1",
+  "EEL315": "2024/2", "EEL640": "2024/2", "EEL760": "2024/2", "EEL770": "2024/2"
+ },
+ "enrolled": ["EEL420", "EEL535", "EEL740", "EELX00", "EEL855"],
+ "planned": {
+  "EEL410": 8, "EEL525": 8, "EEL838": 8, "EEL853": 8, "FCF245": 8,
+  "EEL515": 9, "EEL711": 9, "EEE387": 9, "EEL912": 9, "EEI312": 9,
+  "EEL615": 10, "EEL710": 10
+ },
+ "occurrences": {},
+ "failures": [
+  { "code": "FIM230", "name": "Física III", "term": "2023/1", "grade": 4.3 },
+  { "code": "EEL420", "name": "Circuitos Elétricos I", "term": "2024/2", "grade": 4.6 },
+  { "code": "EEI312", "name": "Economia", "term": "2024/2", "grade": 3.9 }
+ ],
+ "nonExplicit": [
+  { "code": "DEM001", "name": "Introdução à Fotografia (fictícia)", "credits": 4, "hours": 60, "grade": 8.7 }
+ ],
+ "drawers": {
+  "FCF362": "restrita-9", "FCF245": "restrita-8",
+  "EEL811": "condicionada-8", "EEL882": "condicionada-8", "COS600": "condicionada-8",
+  "EEL855": "condicionada-9", "EEL838": "condicionada-9", "EEL912": "condicionada-9", "EEL853": "condicionada-10",
+  "DEM001": "livre-9"
+ },
+ "activities": [
+  { "id": "demo-1", "code": "EEWX31", "name": "Trabalhos Comunitários I", "category": "Extensão", "expectedHours": 90, "completedHours": 90, "recognizedHours": 90, "status": "reconhecida", "startDate": "2022-09-05", "endDate": "2022-12-09" },
+  { "id": "demo-2", "code": "EEWY31", "name": "Viagens/visitas Técnicas I", "category": "Visita técnica", "expectedHours": 15, "completedHours": 15, "recognizedHours": 10, "status": "concluida", "startDate": "2023-10-19", "endDate": "2023-10-20" },
+  { "id": "demo-3", "code": "EEWX06", "name": "Projeto Cultural I", "category": "Cultura", "expectedHours": 180, "completedHours": 75, "recognizedHours": 0, "status": "andamento", "startDate": "2025-03-10" },
+  { "id": "demo-4", "code": "EEWX35", "name": "Acessibilidade II", "category": "Extensão", "expectedHours": 60, "completedHours": 0, "recognizedHours": 0, "status": "planejada" }
+ ],
+ "summary": { "completedPeriods": 6, "maxPeriods": 15, "cr": 0, "credits": 0, "hours": 0, "extensionHours": 0 }
+}

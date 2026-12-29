@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Grade UFRJ</title>
+    <meta name="description" content="Grade UFRJ — Engenharia Eletrônica e de Computação. Ferramenta acadêmica pessoal e não oficial." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="application-name" content="Grade UFRJ" />
+    <meta name="apple-mobile-web-app-title" content="Grade UFRJ" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c0f2e" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="./icons/icon-transparent-64.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <!-- Aplica o tema ANTES da primeira pintura (evita flash claro/escuro) -->
+    <script>
+      (function () {
+        var t = 'system';
+        try { t = localStorage.getItem('grade-ufrj-cs:theme') || 'system'; } catch (e) {}
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        var d = document.documentElement;
+        if (dark) d.classList.add('dark');
+        d.style.backgroundColor = dark ? '#11061f' : '#faf7fd';
+        d.style.colorScheme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <style>
+      #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font: 600 15px/1.2 -apple-system, 'Segoe UI', sans-serif; color: #1e1230; }
+      .dark #boot { color: #f5f3ff; }
+      #boot img { width: 88px; height: 88px; border-radius: 22px; }
+      #boot span { opacity: 0.6; font-weight: 500; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot" aria-label="Carregando Grade UFRJ">
+        <img src="./icons/icon-192.png" alt="" width="88" height="88" />
+        <div>Grade UFRJ</div>
+        <span>Engenharia Eletrônica e de Computação</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

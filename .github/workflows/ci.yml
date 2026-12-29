@@ -1,0 +1,61 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+# No secrets: the demo and every test use fictional data and a fake backend.
+jobs:
+  checks:
+    name: Types, unit, integration, database and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Clean install
+        run: npm ci
+      - name: Secrets and local paths
+        run: npm run check:public
+      - name: Known vulnerabilities
+        run: npm audit --audit-level=high
+      - name: Type check
+        run: npm run typecheck
+      - name: Domain, sync and database tests
+        run: npm test
+      - name: Production build and PWA checks
+        run: npm run verify:build
+  browser:
+    name: Browser tests (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Clean install
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests with synthetic data
+        run: npm run test:e2e
+      - name: Keep report, traces and screenshots of failures
+        uses: actions/upload-artifact@v4
+        if: ${{ !success() }}
+        with:
+          name: playwright-results
+          path: |
+            test-results
+            playwright-report
+          if-no-files-found: ignore
+          retention-days: 7

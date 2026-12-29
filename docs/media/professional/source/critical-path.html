@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Grade UFRJ · critical path analysis</title><link rel="stylesheet" href="shared.css">
+<style>
+body { width: 1600px; height: 900px; padding: 54px 64px } h1 { font-size: 50px } .sub { font-size: 24px; margin-top: 8px }
+.case { margin-top: 28px; padding: 24px 30px; display: grid; grid-template-columns: 1fr 250px; gap: 34px; height: 290px } h2 { font-size: 26px; font-weight: 620 } .pill { font-size: 17px; border-radius: 99px; padding: 4px 13px; margin-left: 12px; font-weight: 600; vertical-align: 3px }
+.line { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 26px; margin-top: 20px; position: relative } .sem { font-size: 17px; margin-bottom: 9px }
+.chain { --b: #3a1762; --c: #e07bff; --f: #f7f2ff } em { font-style: normal } .c .chip { font-size: 13.5px } .c { height: 98px; border: 2px solid; border-radius: 14px; padding: 13px 14px; position: relative } .c b { font: 700 15px 'Cascadia Code', Consolas, monospace; opacity: 0.85 } .c span { display: block; font-size: 18.5px; line-height: 1.2; font-weight: 560; margin-top: 5px }
+.c.next::before { content: ''; position: absolute; left: -27px; top: 50%; width: 18px; height: 4px; margin-top: -2px; background: #e07bff } .c.next::after { content: ''; position: absolute; left: -11px; top: calc(50% - 7px); border: 7px solid transparent; border-left: 9px solid #e07bff; border-right: 0 }
+.empty { border: 1.6px dashed #4a3866; } .target { position: absolute; top: -6px; bottom: -12px; width: 0; border-left: 3px dashed #cbb6e6; left: calc(80% - 8px) } .target i { position: absolute; bottom: -26px; right: -46px; font-style: normal; font-size: 16px; white-space: nowrap; color: #d9c9ee }
+.out { border-left: 1px solid var(--border); padding-left: 30px; align-self: stretch; display: flex; flex-direction: column; justify-content: center } .big { font-size: 78px; font-weight: 650; letter-spacing: -0.04em; line-height: 1 } .out p { font-size: 19px; line-height: 1.35; margin-top: 6px }
+footer { position: absolute; left: 64px; bottom: 36px; font-size: 18.5px }
+</style>
+<header><h1>One failed course, one more semester</h1><p class="sub">The app recomputes the theoretical minimum for each scenario.</p></header><div id="cases"></div><footer class="muted" id="f"></footer>
+<script src="data.js"></script>
+<script>
+const { nodes, scenarios, current, target, changed } = DATA; const ord = (n) => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+document.getElementById('cases').innerHTML = scenarios.map((s, k) => {
+  const end = current + s.min, ok = end <= target;
+  const cell = (p) => { const i = p - current - 1, c = i < 0 ? changed : s.chain[i];
+    const st = i < 0 ? (k ? 'reprovada' : 'aprovada') : 'chain';
+    return `<div><div class="sem muted">${ord(p)} semester${i < 0 ? ' (now)' : ''}</div>${c ? `<div class="c st ${st} ${i >= 0 ? 'next' : ''}">${i < 0 ? `<em class="chip">${k ? 'Failed' : 'Passed'}</em>` : ''}<b>${c}</b><span>${nodes[c].name}</span></div>` : '<div class="c empty"></div>'}</div>`; };
+  return `<section class="card case"><div><h2>${k ? 'Simulated: ' : 'Assumed: '}${nodes[changed].name} ${k ? 'failed' : 'passed'}<span class="pill" style="background:${ok ? '#22c55e' : '#dc2626'};color:${ok ? '#052e16' : '#fff'}">${ok ? 'Target fits known prerequisites' : 'Target does not fit known prerequisites'}</span></h2><div class="line">${[0, 1, 2, 3, 4].map((i) => cell(current + i)).join('')}<div class="target"><i>Target: ${ord(target)}</i></div></div></div>
+  <div class="out"><div class="big" style="color:${ok ? '#22c55e' : '#ef4444'}">${s.min}</div><p>more semesters at minimum</p><p class="muted">Earliest finish: ${ord(end)}</p></div></section>`; }).join('');
+document.getElementById('f').textContent = 'Lower bound from known prerequisites; workload and course offerings are not considered. Fictional student.';
+</script>
