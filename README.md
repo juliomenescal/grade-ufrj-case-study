@@ -6,6 +6,12 @@
 
 An interactive academic planning system featuring graph-based curriculum modeling, prerequisite analysis, critical path estimation, progress tracking, and offline-first functionality.
 
+[Live Demo](https://grade-ufrj-public-demo.vercel.app) · [Case Study](docs/case-study.md) · [Architecture](docs/architecture.md) · [Video (MP4)](https://github.com/juliomenescal/grade-ufrj-case-study/raw/main/docs/media/video/grade-ufrj-demo.mp4) · [Leia em português](README.pt-BR.md)
+
+### [Live Interactive Demo](https://grade-ufrj-public-demo.vercel.app)
+
+Open it and start planning: no sign-up, a fictional student already filled in, and changes that stay in your own browser.
+
 ![Grade UFRJ on desktop and mobile: curriculum grid with highlighted prerequisites, and academic progress](docs/media/professional/hero-github@2x.png)
 
 *Real screens of the app. All student data in this repository is fictional.*
@@ -34,7 +40,9 @@ Each document answered part of *where am I?* None answered *what should I take n
 
 ## Try the demo
 
-No account, no backend, no external requests at run time.
+**In the browser:** [grade-ufrj-public-demo.vercel.app](https://grade-ufrj-public-demo.vercel.app). It is built from this repository, with no account, no backend and no external requests at run time.
+
+**On your computer:**
 
 ```bash
 npm ci
@@ -50,7 +58,7 @@ The app opens with a fictional student in the 7th of 10 semesters, with a CR of 
 
 ![Animated preview: dependencies light up, a simulated failure moves the minimum from 3 to 4 semesters, and the theme changes](docs/media/video/grade-ufrj-preview.webp)
 
-Changes stay in your browser. To see it as an installable, offline app, use the production build: `npm run build`, then `npm run preview`. To open it on a phone in the same network, use `npm run dev -- --host`.
+Changes stay in your browser. To run the installable, offline version locally, use the production build: `npm run build`, then `npm run preview`. To open it on a phone in the same network, use `npm run dev -- --host`.
 
 ## Key features
 
