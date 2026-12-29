@@ -2,6 +2,8 @@
 
 **Graph-based academic planning and progress tracking.**
 
+[![CI](https://github.com/juliomenescal/grade-ufrj-case-study/actions/workflows/ci.yml/badge.svg)](https://github.com/juliomenescal/grade-ufrj-case-study/actions/workflows/ci.yml)
+
 An interactive academic planning system featuring graph-based curriculum modeling, prerequisite analysis, critical path estimation, progress tracking, and offline-first functionality.
 
 ![Grade UFRJ on desktop and mobile: curriculum grid with highlighted prerequisites, and academic progress](docs/media/professional/hero-github@2x.png)
@@ -24,6 +26,12 @@ Planning my degree at the Federal University of Rio de Janeiro (UFRJ) meant cros
 
 Each document answered part of *where am I?* None answered *what should I take next?* or *which course is actually delaying my graduation?* I designed Grade UFRJ to bring that information together and turn it into something I could plan with.
 
+## Demo video
+
+[![Watch the demo: Grade UFRJ on desktop and mobile](docs/media/professional/video-thumbnail.png)](https://github.com/juliomenescal/grade-ufrj-case-study/raw/main/docs/media/video/grade-ufrj-demo.mp4)
+
+[Watch or download the video](https://github.com/juliomenescal/grade-ufrj-case-study/raw/main/docs/media/video/grade-ufrj-demo.mp4) (MP4, 90 seconds, 12.7 MB, no sound). Real interactions with the production build and the fictional student: dependencies, zoom, planning, a simulated failure that moves the critical path from 3 to 4 semesters, electives, activities, grade average, themes and mobile.
+
 ## Try the demo
 
 No account, no backend, no external requests at run time.
@@ -39,6 +47,8 @@ The app opens with a fictional student in the 7th of 10 semesters, with a CR of 
 2. **Planejamento** (Planning): the critical path card shows a minimum of 3 more semesters, assuming current courses are passed. That is exactly what is left before the target.
 3. In the scenario simulator, mark `EEL420` as failed. The minimum becomes 4 and the target turns **incompatible**. Choose 11 semesters and it fits again.
 4. **Configurações** (Settings): *Recomeçar* restores the original student (type `RESTAURAR` to confirm).
+
+![Animated preview: dependencies light up, a simulated failure moves the minimum from 3 to 4 semesters, and the theme changes](docs/media/video/grade-ufrj-preview.webp)
 
 Changes stay in your browser. To see it as an installable, offline app, use the production build: `npm run build`, then `npm run preview`. To open it on a phone in the same network, use `npm run dev -- --host`.
 

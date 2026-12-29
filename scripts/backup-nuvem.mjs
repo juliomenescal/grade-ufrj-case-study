@@ -330,7 +330,12 @@ export function grava(caminho, dados) {
 let linhas; // entrada redirecionada: uma resposta por linha
 async function pergunta(texto, oculto = false) {
   if (!process.stdin.isTTY) {
-    linhas ??= readFileSync(0, 'utf8').split(/\r?\n/);
+    if (!linhas) {
+      // assíncrona: no Linux, a leitura síncrona falha (EAGAIN) se os dados ainda não chegaram
+      let tudo = '';
+      for await (const parte of process.stdin.setEncoding('utf8')) tudo += parte;
+      linhas = tudo.split(/\r?\n/);
+    }
     return linhas.shift() ?? '';
   }
   const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });

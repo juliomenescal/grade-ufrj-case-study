@@ -14,6 +14,9 @@ body { font-family: 'Segoe UI Variable Text', 'Segoe UI', -apple-system, Inter, 
 body::before { content: ''; position: absolute; inset: -12% -30% -12% -10%; background: url('../../../../src/ui/onda-escura.svg') 0 0 / 100% 100%; filter: blur(8px) saturate(1.1) brightness(1.12); }
 body > * { position: relative; }
 h1 { font-weight: 650; letter-spacing: -0.03em; line-height: 1.05; }
+/* official app icon beside the product name; same corner ratio as in the app menu. The row keeps the height of the title. */
+.brand { display: flex; align-items: center; gap: 0.27em; }
+.brand img { width: 1.12em; height: 1.12em; margin: -0.035em 0; border-radius: 27.5%; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 10px 28px rgb(5 0 15 / 0.5); }
 .sub { color: #d9c9ee; letter-spacing: -0.01em; }
 .window { position: absolute; border-radius: 20px; overflow: hidden; border: 1px solid #56407a; box-shadow: 0 40px 90px rgb(5 0 15 / 0.65), 0 8px 24px rgb(5 0 15 / 0.5); }
 .window img { display: block; width: 100%; }

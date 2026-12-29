@@ -31,7 +31,7 @@ let count = 0;
     if (/\.(tsbuildinfo|log)$/.test(name)) continue;
     count++;
     if (FORBIDDEN.some((r) => r.test(name))) problems.push(`arquivo proibido: ${path}`);
-    if (/\.(png|ico)$/.test(name) || path === join('scripts', 'check-public.mjs')) continue;
+    if (/\.(png|ico|webp|mp4)$/.test(name) || path === join('scripts', 'check-public.mjs')) continue;
     const text = readFileSync(path, 'utf8');
     for (const [label, re] of RULES) if (re.test(text)) problems.push(`${label}: ${path}`);
   }
