@@ -59,7 +59,7 @@ describe('estudante da demonstração', () => {
   });
   it('CR 7,9: vem das notas, nunca de um valor informado', () => {
     expect(seed.summary.cr).toBe(0);
-    expect(mean(graded)).toBeCloseTo(7.88, 2);
+    expect(mean(graded)).toBeCloseTo(7.897, 3);
     expect(accumulatedCr(s)).toMatchObject({ rounded: 7.9, counted: graded.length, estimated: false });
     expect(accumulatedCr(s).value).toBeCloseTo(mean(graded), 10);
     expect(graded.filter((x) => Number.isInteger(x.grade))).toEqual([]);
@@ -85,10 +85,21 @@ describe('estudante da demonstração', () => {
     for (const x of graded) for (const p of OBLIGATORY.find((c) => c.code === x.code)?.prerequisites ?? []) expect(when(p) < x.term, `${p} antes de ${x.code}`).toBe(true);
     for (const [code, r] of Object.entries(s.records)) if (r.status === 'cursando' || r.status === 'planejada' || r.plannedPeriod) expect(availability(s, code).kind, code).not.toBe('bloqueada');
   });
-  it('uma reprovação em Circuitos Elétricos I inviabiliza a meta: 3 períodos viram 4, e restam 3', () => {
+  it('uma reprovação em Sistemas Lineares I inviabiliza a meta: 4 períodos viram 5, e restam 4', () => {
     const left = s.settings.targetPeriods - s.settings.currentPeriod;
-    expect([criticalPath(s, true).minPeriods, criticalPath(withCurrentApproved(s, ['EEL420']), false).minPeriods, left]).toEqual([3, 4, 3]);
-    expect(criticalPath(s, true).longestChain).toEqual(['EEL410', 'EEL515', 'EEL615']);
-    expect(criticalPath(withCurrentApproved(s, ['EEL420']), false).longestChain).toEqual(['EEL420', 'EEL410', 'EEL515', 'EEL615']);
+    expect([criticalPath(s, true).minPeriods, criticalPath(withCurrentApproved(s, ['EEL350']), false).minPeriods, left]).toEqual([4, 5, 4]);
+    expect(criticalPath(s, true).longestChain).toEqual(['EEL420', 'EEL410', 'EEL515', 'EEL615']);
+    expect(criticalPath(withCurrentApproved(s, ['EEL350']), false).longestChain).toEqual(['EEL350', 'EEL420', 'EEL410', 'EEL515', 'EEL615']);
+  });
+  it('das disciplinas em curso, só Sistemas Lineares I muda o mínimo', () => {
+    const changes = seed.enrolled.filter((c) => criticalPath(withCurrentApproved(s, [c]), false).minPeriods > criticalPath(s, true).minPeriods);
+    expect(changes).toEqual(['EEL350']);
+  });
+  it('Sistemas Lineares I é a disciplina que mais libera outras diretamente (5; 14 no total)', () => {
+    const none = { ...s, records: Object.fromEntries(OBLIGATORY.map((c) => [c.code, { status: 'pendente' as const, attempts: [] }])) };
+    const { nodes, minPeriods } = criticalPath(none, false);
+    const [first, second] = Object.values(nodes).sort((a, b) => b.directUnlocks.length - a.directUnlocks.length);
+    expect([first.code, first.directUnlocks.length, first.allUnlocks.length, second.directUnlocks.length]).toEqual(['EEL350', 5, 14, 4]);
+    expect([first.critical, first.earliest, first.chainFromHere, minPeriods]).toEqual([true, 3, 5, 7]);
   });
 });

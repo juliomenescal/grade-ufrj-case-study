@@ -27,9 +27,9 @@ async function shot(name, device, scheme, route, prepare) {
   await ctx.close();
   console.log(name);
 }
-/** reprovação simulada em Circuitos Elétricos I, com o simulador e o caminho crítico à vista */
-const failEEL420 = async (page) => {
-  await page.getByRole('button', { name: 'EEL420', exact: true }).click();
+/** reprovação simulada em Sistemas Lineares I, com o simulador e o caminho crítico à vista */
+const failEEL350 = async (page) => {
+  await page.getByRole('button', { name: 'EEL350', exact: true }).click();
   await page.getByRole('heading', { name: /Simulador de cenários/ }).evaluate((h) => h.scrollIntoView({ block: 'start' }));
 };
 const simulator = (page) => page.getByRole('heading', { name: /Simulador de cenários/ }).evaluate((h) => h.scrollIntoView({ block: 'start' }));
@@ -44,7 +44,7 @@ for (const theme of ['dark', 'light']) {
   await shot(`desktop-prerequisites-${theme}`, DESKTOP, theme, 'grade', hover);
   await shot(`desktop-planning-${theme}`, DESKTOP, theme, 'planejamento');
   await shot(`desktop-critical-path-before-${theme}`, DESKTOP, theme, 'planejamento', simulator);
-  await shot(`desktop-critical-path-after-${theme}`, DESKTOP, theme, 'planejamento', failEEL420);
+  await shot(`desktop-critical-path-after-${theme}`, DESKTOP, theme, 'planejamento', failEEL350);
   await shot(`desktop-electives-${theme}`, DESKTOP, theme, 'eletivas');
   await shot(`desktop-activities-${theme}`, DESKTOP, theme, 'atividades');
   await shot(`desktop-progress-${theme}`, DESKTOP, theme, 'progresso');

@@ -33,12 +33,14 @@ The lesson was that this result needed a second, independent answer. The current
 
 ## One failed course
 
-The demo student is in the 7th semester and wants to finish in the 10th.
+In my experience, Sistemas Lineares I (Linear Systems I) is the main bottleneck of the program. The model lets me examine that structurally: no other mandatory course directly unlocks as many courses. It opens 5 directly and 14 in total, and it sits on the longest chain of the curriculum.
+
+The demo student is taking it in the 6th semester and wants to finish in the 10th.
 
 | Scenario | Minimum remaining | Target |
 |---|---:|---|
-| Current courses are passed | 3 semesters | Fits the known prerequisites |
-| Circuitos Elétricos I is failed | 4 semesters | Does not fit |
+| Current courses are passed | 4 semesters | Fits the known prerequisites |
+| Sistemas Lineares I is failed | 5 semesters | Does not fit |
 
 ![Critical path before and after a simulated failure](media/professional/critical-path@2x.png)
 
@@ -60,8 +62,8 @@ The grid follows the course map that students already know, with states, depende
 
 ## Results and limits
 
-- 484 domain, sync and database tests, and 353 browser tests, pass locally and in GitHub Actions.
-- The public edition runs entirely in the browser, with a fictional student whose average is computed from 39 results.
+- 486 domain, sync and database tests, and 354 browser tests, pass locally and in GitHub Actions.
+- The public edition runs entirely in the browser, with a fictional student whose average is computed from 32 results.
 - It models one curriculum. Six dependencies still need confirmation, and elective prerequisites are not modeled.
 - It has not been tested with a screen reader or on a physical Android device.
 

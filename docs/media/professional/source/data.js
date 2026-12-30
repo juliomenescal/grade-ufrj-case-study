@@ -60,7 +60,7 @@ const DATA = {
   },
   "EEL350": {
    "name": "Sistemas Lineares I",
-   "status": "aprovada"
+   "status": "cursando"
   },
   "EEL356": {
    "name": "Métodos Matemáticos",
@@ -84,7 +84,7 @@ const DATA = {
   },
   "EEL420": {
    "name": "Circuitos Elétricos I",
-   "status": "cursando"
+   "status": "planejada"
   },
   "EEL470": {
    "name": "Algoritmos e Estruturas de Dados",
@@ -96,19 +96,19 @@ const DATA = {
   },
   "FIM240": {
    "name": "Física IV",
-   "status": "aprovada"
+   "status": "cursando"
   },
   "FIN241": {
    "name": "Física Experimental IV",
-   "status": "aprovada"
+   "status": "cursando"
   },
   "EEL410": {
    "name": "Eletrônica II",
-   "status": "planejada"
+   "status": "pendente"
   },
   "EEL525": {
    "name": "Circuitos Elétricos II",
-   "status": "planejada"
+   "status": "pendente"
   },
   "EEL535": {
    "name": "Teoria Eletromag. II",
@@ -116,7 +116,7 @@ const DATA = {
   },
   "EEL555": {
    "name": "Sistemas Lineares II",
-   "status": "aprovada"
+   "status": "planejada"
   },
   "EEL580": {
    "name": "Arquitetura de Computadores",
@@ -128,15 +128,15 @@ const DATA = {
   },
   "EEL630": {
    "name": "Modelos Probabilísticos",
-   "status": "aprovada"
+   "status": "planejada"
   },
   "EEL640": {
    "name": "Comunicações I",
-   "status": "aprovada"
+   "status": "planejada"
   },
   "EEL660": {
    "name": "Controle Linear I",
-   "status": "aprovada"
+   "status": "planejada"
   },
   "EEL670": {
    "name": "Linguagens de Programação",
@@ -152,11 +152,11 @@ const DATA = {
   },
   "EEL740": {
    "name": "Comunicações II",
-   "status": "cursando"
+   "status": "pendente"
   },
   "EEL760": {
    "name": "Controle Linear II",
-   "status": "aprovada"
+   "status": "pendente"
   },
   "EEL770": {
    "name": "Sistemas Operacionais",
@@ -184,7 +184,7 @@ const DATA = {
   },
   "EEI321": {
    "name": "Organização das Indústrias",
-   "status": "pendente"
+   "status": "aprovada"
   },
   "EEWU00": {
    "name": "Estágio Obrigatório",
@@ -394,26 +394,29 @@ const DATA = {
   }
  ],
  "critical": [
+  "EEL350",
   "EEL420",
   "EEL410",
   "EEL515",
   "EEL615"
  ],
- "current": 7,
+ "current": 6,
  "target": 10,
- "changed": "EEL420",
+ "changed": "EEL350",
  "scenarios": [
   {
-   "min": 3,
+   "min": 4,
    "chain": [
+    "EEL420",
     "EEL410",
     "EEL515",
     "EEL615"
    ]
   },
   {
-   "min": 4,
+   "min": 5,
    "chain": [
+    "EEL350",
     "EEL420",
     "EEL410",
     "EEL515",

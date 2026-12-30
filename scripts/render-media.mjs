@@ -20,7 +20,7 @@ const { criticalPath } = await vite.ssrLoadModule('/src/domain/graph.ts');
 await vite.close();
 
 const s = buildInitialState();
-const changed = 'EEL420';
+const changed = 'EEL350';
 const scenario = (failed) => {
   const r = criticalPath(withCurrentApproved(s, failed), false);
   return { min: r.minPeriods, chain: r.longestChain };

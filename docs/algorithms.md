@@ -41,14 +41,26 @@ Note: the queue uses `Array.shift()`, which JavaScript does not guarantee to be 
 
 ### Worked example: the demo student
 
-`EEL420` (Circuitos Elétricos I) was failed once and is being retaken in the 7th semester. The target is the 10th.
+`EEL350` (Sistemas Lineares I) is being taken in the 6th semester, three semesters after the recommended one, because Cálculo II had to be repeated. The target is the 10th.
 
 | Scenario | Longest chain | Minimum | Semesters left |
 |---|---|---:|---:|
-| Assumes current courses are passed | EEL410 → EEL515 → EEL615 | 3 | 3 |
-| Simulates failing EEL420 again | EEL420 → EEL410 → EEL515 → EEL615 | 4 | 3 |
+| Assumes current courses are passed | EEL420 → EEL410 → EEL515 → EEL615 | 4 | 4 |
+| Simulates failing EEL350 | EEL350 → EEL420 → EEL410 → EEL515 → EEL615 | 5 | 4 |
 
-There is no slack: a second failure makes the target incompatible with the known prerequisites.
+There is no slack: one failure makes the target incompatible with the known prerequisites. The student is taking six courses, and this is the only one with that effect.
+
+### Why Sistemas Lineares I
+
+| Measure, from an empty transcript | Sistemas Lineares I | Rank among the 46 mandatory courses |
+|---|---:|---|
+| Courses it unlocks directly | 5 | 1st (Cálculo II and Física III: 4) |
+| Courses it unlocks in total | 14 | 3rd (Cálculo I: 23, Cálculo II: 21) |
+| Earliest semester | 3rd | |
+| Longest chain starting at it | 5 semesters | |
+| On the longest chain of the curriculum (7 semesters) | Yes | |
+
+It directly unlocks Circuitos Elétricos I, Sistemas Lineares II, Modelos Probabilísticos, Comunicações I and Controle Linear I. The model measures structural impact, not difficulty: failure rates are not part of it.
 
 ### Verification
 

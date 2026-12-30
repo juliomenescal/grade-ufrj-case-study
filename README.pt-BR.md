@@ -21,7 +21,7 @@ Abra e comece a planejar: sem cadastro, com um estudante fictício já preenchid
 | **Problema** | Exigências da graduação espalhadas em documentos que não respondem a perguntas de planejamento |
 | **Abordagem** | Modelar o currículo como um grafo de dependências e calcular sobre ele |
 | **Escala** | 203 disciplinas modeladas, 46 delas conectadas no grafo obrigatório |
-| **Verificação** | Caminho crítico comparado com uma simulação independente em 300 cenários sorteados; 484 testes de domínio e banco, 353 testes de navegador |
+| **Verificação** | Caminho crítico comparado com uma simulação independente em 300 cenários sorteados; 486 testes de domínio e banco, 354 testes de navegador |
 | **Situação** | Em uso real pelo autor; este repositório é a edição pública e autossuficiente |
 
 > Projeto estudantil independente, não é um produto oficial da UFRJ. A interface está em português, a língua do currículo que ela representa.
@@ -36,7 +36,7 @@ Cada documento respondia a uma parte de *onde estou?* Nenhum respondia *o que de
 
 [![Assista à demonstração: Grade UFRJ no computador e no celular](docs/media/professional/video-thumbnail.png)](https://github.com/juliomenescal/grade-ufrj-case-study/raw/main/docs/media/video/grade-ufrj-demo.mp4)
 
-[Assista ou baixe o vídeo](https://github.com/juliomenescal/grade-ufrj-case-study/raw/main/docs/media/video/grade-ufrj-demo.mp4) (MP4, 90 segundos, 12,7 MB, sem som). Interações reais com a versão de produção e o estudante fictício: dependências, zoom, planejamento, uma reprovação simulada que leva o caminho crítico de 3 para 4 períodos, eletivas, atividades, coeficiente de rendimento, temas e celular.
+[Assista ou baixe o vídeo](https://github.com/juliomenescal/grade-ufrj-case-study/raw/main/docs/media/video/grade-ufrj-demo.mp4) (MP4, 90 segundos, 13,3 MB, sem som). Interações reais com a versão de produção e o estudante fictício: dependências, zoom, planejamento, uma reprovação simulada em Sistemas Lineares I que leva o caminho crítico de 4 para 5 períodos, eletivas, atividades, coeficiente de rendimento, temas e celular.
 
 ## Experimente
 
@@ -49,14 +49,14 @@ npm ci
 npm run dev        # http://localhost:5183
 ```
 
-O aplicativo abre com um estudante fictício no 7º de 10 períodos, com CR 7,9 calculado a partir de 39 resultados com nota. (O *CR*, ou *CRA*, é a média ponderada pelos créditos, em uma escala de **0 a 10**.) Um roteiro de um minuto:
+O aplicativo abre com um estudante fictício no 6º de 10 períodos, com CR 7,9 calculado a partir de 32 resultados com nota. (O *CR*, ou *CRA*, é a média ponderada pelos créditos, em uma escala de **0 a 10**.) Um roteiro de um minuto:
 
-1. **Minha Grade:** passe o cursor sobre `EEL350`, ou toque nela no celular, para ver do que ela depende e o que libera.
-2. **Planejamento:** o cartão do caminho crítico mostra um mínimo de 3 períodos, supondo aprovação nas disciplinas atuais. É exatamente o que resta até a meta.
-3. No simulador de cenários, marque `EEL420` como reprovada. O mínimo passa a 4 e a meta fica **incompatível**. Escolha 11 períodos, e ela volta a caber.
+1. **Minha Grade:** passe o cursor sobre `EEL350` (Sistemas Lineares I), ou toque nela no celular, para ver do que ela depende e o que libera.
+2. **Planejamento:** o cartão do caminho crítico mostra um mínimo de 4 períodos, supondo aprovação nas disciplinas atuais. É exatamente o que resta até a meta.
+3. No simulador de cenários, marque `EEL350` como reprovada. O mínimo passa a 5 e a meta fica **incompatível**. Escolha 11 períodos, e ela volta a caber.
 4. **Configurações:** *Recomeçar* restaura o estudante original (digite `RESTAURAR` para confirmar).
 
-![Prévia animada: as dependências se destacam, uma reprovação simulada leva o mínimo de 3 para 4 períodos e o tema muda](docs/media/video/grade-ufrj-preview.webp)
+![Prévia animada: as dependências se destacam, uma reprovação simulada leva o mínimo de 4 para 5 períodos e o tema muda](docs/media/video/grade-ufrj-preview.webp)
 
 As alterações ficam no seu navegador. Para executar localmente a versão instalável e offline, use o build de produção: `npm run build` e depois `npm run preview`. Para abrir em um celular na mesma rede, use `npm run dev -- --host`.
 
@@ -100,7 +100,9 @@ flowchart LR
   A["Histórico do<br/>estudante"] --> B["Retira as<br/>concluídas"] --> C["Ordem<br/>topológica (Kahn)"] --> D["Passe direto:<br/>período mais cedo"] --> E["Passe reverso:<br/>cadeia mais longa"] --> F["Disciplinas críticas<br/>e mínimo T"]
 ```
 
-![Supondo aprovação em Circuitos Elétricos I, o mínimo é de 3 períodos; com reprovação, passa a 4 e a meta deixa de caber nos pré-requisitos conhecidos](docs/media/professional/critical-path@2x.png)
+![Supondo aprovação em Sistemas Lineares I, o mínimo é de 4 períodos; com reprovação, passa a 5 e a meta deixa de caber nos pré-requisitos conhecidos](docs/media/professional/critical-path@2x.png)
+
+Escolhi **Sistemas Lineares I** como exemplo porque, na minha experiência, ela é o principal gargalo do curso. O grafo mostra por que ela pesa: libera diretamente 5 disciplinas, mais do que qualquer outra obrigatória, e 14 no total. Ela também está na cadeia mais longa do currículo. Entre as seis disciplinas que o estudante da demonstração está cursando, é a única cuja reprovação aumenta o tempo mínimo.
 
 A ordem topológica e os dois passes de programação dinâmica visitam cada disciplina e dependência um número constante de vezes, **O(V + E)**. A rotina completa também lista tudo o que cada disciplina libera, o que a torna **O(V · (V + E))**. Com 46 disciplinas, isso é desprezível. O código está em [`src/domain/graph.ts`](src/domain/graph.ts).
 
@@ -164,8 +166,8 @@ Requer Node.js 22 ou mais recente.
 
 | Suíte | Resultado | Cobre |
 |---|---:|---|
-| Domínio, sincronização e banco | **484 de 484** | Regras acadêmicas, contratos, validação, SQL em um PostgreSQL embutido |
-| Navegador (Chromium) | **353 aprovados, 1 não aplicável** | Interface, consistência entre páginas, uso offline, atualizações, contas, conflitos e larguras |
+| Domínio, sincronização e banco | **486 de 486** | Regras acadêmicas, contratos, validação, SQL em um PostgreSQL embutido |
+| Navegador (Chromium) | **354 aprovados, 1 não aplicável** | Interface, consistência entre páginas, uso offline, atualizações, contas, conflitos e larguras |
 
 Resultados de uma execução local completa no Windows com Node 22, a partir de uma instalação limpa, em 29 de dezembro de 2026. As repetições automáticas estão desligadas: todo teste aprovado passou na primeira tentativa. O caso não aplicável exige WebKit.
 
@@ -175,7 +177,7 @@ Os cenários de nuvem usam um servidor falso; nenhum teste acessa um servidor re
 
 | Métrica | Valor | Contexto |
 |---|---:|---|
-| JavaScript, build da demonstração | 136,01 kB gzip | Este repositório, build de produção |
+| JavaScript, build da demonstração | 135,98 kB gzip | Este repositório, build de produção |
 | CSS | 14,40 kB gzip | Este repositório, build de produção |
 | Largest Contentful Paint, primeira visita | 2,184 s | Este repositório, celular emulado |
 | Cumulative Layout Shift | 0 | Este repositório, celular emulado |

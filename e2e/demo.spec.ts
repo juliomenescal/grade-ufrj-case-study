@@ -34,7 +34,7 @@ test.describe('computador', () => {
     });
     expect(grid).toEqual({
       pct: pct(done / 237), done, hoursPct: pct(hours / 4420), cra: 7.9, left: 237 - done, after: 237 - done - enrolled, enrolled, planned, target: 10,
-      pace: Math.round(((237 - done) / 4) * 10 + 1e-9) / 10, paceAfter: Math.round(((237 - done - enrolled) / 3) * 10) / 10, ace, period: 7,
+      pace: Math.round(((237 - done) / 5) * 10 + 1e-9) / 10, paceAfter: Math.round(((237 - done - enrolled) / 4) * 10) / 10, ace, period: 6,
     });
     const progress = await text(page, 'progresso');
     expect(
@@ -42,15 +42,15 @@ test.describe('computador', () => {
         pct: /([\d,]+)% créditos/, hoursPct: /([\d,]+)% horas/, done: /Créditos integralizados (\d+)/, hours: /Horas integralizadas ([\d.]+)/, cra: /CRA ([\d,]+) \/ 10/, periods: /Períodos integralizados (\d+)/,
         approved: /Aprovados (\d+)/, enrolled: /Cursando (\d+)/, planned: /Planejados (\d+)/, pending: /Pendentes (\d+)/, paceAfter: /Média necessária: ([\d,]+)/,
       }),
-    ).toEqual({ pct: grid.pct, hoursPct: grid.hoursPct, done, hours, cra: grid.cra, periods: 6, approved: done, enrolled, planned, pending: 237 - done - enrolled - planned, paceAfter: grid.paceAfter });
+    ).toEqual({ pct: grid.pct, hoursPct: grid.hoursPct, done, hours, cra: grid.cra, periods: 5, approved: done, enrolled, planned, pending: 237 - done - enrolled - planned, paceAfter: grid.paceAfter });
     expect(progress).toContain(`Total 237 ${done} ${237 - done} 4420 ${hours} ${4420 - hours}`);
     expect(progress).toContain(`Histórico de reprovações (${seed.failures.length})`);
 
     const planning = await text(page, 'planejamento');
-    expect(planning).toContain('Período atual: 7º (2025/1) · meta: 10º período');
-    expect(read(planning, { paceAfter: /horas ([\d,]+) média necessária/, min: /períodos mínimos: (\d+)/, left: /restam (\d+) até a meta/ })).toEqual({ paceAfter: grid.paceAfter, min: 3, left: 3 });
-    const perPeriod = [...planning.matchAll(/(?:8º período ?próximo|9º período|10º período) (\d+) cr · \d+ h/g)].map((m) => +m[1]);
-    expect(perPeriod).toEqual([8, 9, 10].map((p) => credits(Object.entries(seed.planned).filter(([, x]) => x === p).map(([c]) => c))));
+    expect(planning).toContain('Período atual: 6º (2025/1) · meta: 10º período');
+    expect(read(planning, { paceAfter: /horas ([\d,]+) média necessária/, min: /períodos mínimos: (\d+)/, left: /restam (\d+) até a meta/ })).toEqual({ paceAfter: grid.paceAfter, min: 4, left: 4 });
+    const perPeriod = [...planning.matchAll(/(?:7º período ?próximo|8º período|9º período|10º período) (\d+) cr · \d+ h/g)].map((m) => +m[1]);
+    expect(perPeriod).toEqual([7, 8, 9, 10].map((p) => credits(Object.entries(seed.planned).filter(([, x]) => x === p).map(([c]) => c))));
     expect(perPeriod.reduce((a, b) => a + b)).toBe(planned);
 
     const electives = await text(page, 'eletivas');
@@ -69,18 +69,18 @@ test.describe('computador', () => {
     const tiles = await page.locator('[data-code]').evaluateAll((xs) => xs.map((x) => [x.getAttribute('data-code'), /(Aprovada|Cursando|Planejada|Reprovada|Pendente)/.exec(x.textContent!)?.[1]]));
     const count = tiles.reduce<Record<string, number>>((n, [, s]) => ({ ...n, [s!]: (n[s!] ?? 0) + 1 }), {});
     expect(tiles).toHaveLength(46);
-    expect(count).toEqual({ Aprovada: 31, Cursando: 4, Planejada: 2, Reprovada: 1, Pendente: 8 });
+    expect(count).toEqual({ Aprovada: 24, Cursando: 5, Planejada: 5, Reprovada: 1, Pendente: 11 });
     const failed = tiles.filter(([, s]) => s === 'Reprovada').map(([c]) => c);
     expect(failed).toEqual(['EEI312']);
   });
 
-  test('reprovar Circuitos Elétricos I torna a meta incompatível; adiar a meta resolve; nada é gravado', async ({ page }) => {
+  test('reprovar Sistemas Lineares I torna a meta incompatível; adiar a meta resolve; nada é gravado', async ({ page }) => {
     await text(page, 'planejamento');
     const before = await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('grade-ufrj-cs:state') ?? 'null')?.state ?? null));
     await expect(page.getByText(/Compatível com as dependências/)).toBeVisible();
-    await page.getByRole('button', { name: 'EEL420', exact: true }).click();
-    await expect(page.getByText('4 per.')).toBeVisible();
-    await expect(page.getByText(/Incompatível: a cadeia de pré-requisitos exige ao menos 4 períodos e restam 3/)).toBeVisible();
+    await page.getByRole('button', { name: 'EEL350', exact: true }).click();
+    await expect(page.getByText('5 per.')).toBeVisible();
+    await expect(page.getByText(/Incompatível: a cadeia de pré-requisitos exige ao menos 5 períodos e restam 4/)).toBeVisible();
     await page.getByRole('radio', { name: '11 períodos' }).click();
     await expect(page.getByText(/^Compatível com as dependências/)).toBeVisible();
     expect(await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('grade-ufrj-cs:state') ?? 'null')?.state ?? null))).toBe(before);
@@ -90,24 +90,51 @@ test.describe('computador', () => {
     const external: string[] = [];
     context.on('request', (r) => !r.url().startsWith(baseURL!) && !/^(data|blob):/.test(r.url()) && external.push(r.url()));
     await text(page, 'grade');
-    await page.locator('[data-code="EEI321"]').click();
+    await page.locator('[data-code="EEE387"]').click();
     await page.getByRole('radio', { name: /Planejada/ }).click();
     await page.keyboard.press('Escape');
-    await expect(page.locator('[data-code="EEI321"]')).toContainText('Planejada');
+    await expect(page.locator('[data-code="EEE387"]')).toContainText('Planejada');
     await page.reload();
-    await expect(page.locator('[data-code="EEI321"]')).toContainText('Planejada');
+    await expect(page.locator('[data-code="EEE387"]')).toContainText('Planejada');
     await page.goto('/#/config');
     await page.getByRole('button', { name: /Recomeçar/ }).click();
     await page.getByLabel('Confirmação').fill('RESTAURAR');
     await page.getByRole('dialog').getByRole('button', { name: 'Restaurar' }).click();
     await page.goto('/#/grade');
-    await expect(page.locator('[data-code="EEI321"]')).toContainText('Pendente');
+    await expect(page.locator('[data-code="EEE387"]')).toContainText('Pendente');
     await page.evaluate(() => navigator.serviceWorker.ready);
     await context.setOffline(true);
     await page.reload();
     await expect(page.locator('[data-code="EEL420"]')).toBeVisible();
     expect(external).toEqual([]);
   });
+});
+
+test('quem visitou antes mantém a própria situação e chega ao estudante atual por Recomeçar', async ({ page }) => {
+  await page.goto('/#/grade');
+  await page.locator('[data-code="EEL350"]').waitFor();
+  // situação gravada por uma versão anterior da demonstração: outro período, disciplina já aprovada
+  await page.locator('[data-code="EEL350"]').click();
+  await page.getByRole('radio', { name: /Aprovada/ }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-code="EEL350"]')).toContainText('Aprovada');
+  await page.evaluate(() => {
+    const k = 'grade-ufrj-cs:state';
+    const saved = JSON.parse(localStorage.getItem(k)!);
+    saved.state.settings.currentPeriod = 7;
+    saved.state.settings.completedPeriods = 6;
+    localStorage.setItem(k, JSON.stringify(saved));
+  });
+  await page.reload();
+  await expect(page.getByText('7º período em andamento')).toBeVisible();
+  await expect(page.locator('[data-code="EEL350"]')).toContainText('Aprovada');
+  await page.goto('/#/config');
+  await page.getByRole('button', { name: /Recomeçar/ }).click();
+  await page.getByLabel('Confirmação').fill('RESTAURAR');
+  await page.getByRole('dialog').getByRole('button', { name: 'Restaurar' }).click();
+  await page.goto('/#/grade');
+  await expect(page.getByText('6º período em andamento')).toBeVisible();
+  await expect(page.locator('[data-code="EEL350"]')).toContainText('Cursando');
 });
 
 test('nenhuma página transborda, de 320 a 1920 px', async ({ page }) => {

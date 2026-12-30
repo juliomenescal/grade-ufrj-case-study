@@ -21,7 +21,7 @@ Open it and start planning: no sign-up, a fictional student already filled in, a
 | **Problem** | Degree requirements spread across documents that do not answer planning questions |
 | **Approach** | Model the curriculum as a dependency graph and compute on it |
 | **Scale** | 203 courses modeled, 46 of them connected in the mandatory graph |
-| **Verification** | Critical path checked against an independent simulation in 300 randomized scenarios; 484 domain and database tests, 353 browser tests |
+| **Verification** | Critical path checked against an independent simulation in 300 randomized scenarios; 486 domain and database tests, 354 browser tests |
 | **Status** | In real use by its author; this repository is the public, self-contained edition |
 
 > Independent student project, not an official UFRJ product. The interface is in Portuguese, the language of the curriculum it models.
@@ -36,7 +36,7 @@ Each document answered part of *where am I?* None answered *what should I take n
 
 [![Watch the demo: Grade UFRJ on desktop and mobile](docs/media/professional/video-thumbnail.png)](https://github.com/juliomenescal/grade-ufrj-case-study/raw/main/docs/media/video/grade-ufrj-demo.mp4)
 
-[Watch or download the video](https://github.com/juliomenescal/grade-ufrj-case-study/raw/main/docs/media/video/grade-ufrj-demo.mp4) (MP4, 90 seconds, 12.7 MB, no sound). Real interactions with the production build and the fictional student: dependencies, zoom, planning, a simulated failure that moves the critical path from 3 to 4 semesters, electives, activities, grade average, themes and mobile.
+[Watch or download the video](https://github.com/juliomenescal/grade-ufrj-case-study/raw/main/docs/media/video/grade-ufrj-demo.mp4) (MP4, 90 seconds, 13.3 MB, no sound). Real interactions with the production build and the fictional student: dependencies, zoom, planning, a simulated failure in Sistemas Lineares I that moves the critical path from 4 to 5 semesters, electives, activities, grade average, themes and mobile.
 
 ## Try the demo
 
@@ -49,14 +49,14 @@ npm ci
 npm run dev        # http://localhost:5183
 ```
 
-The app opens with a fictional student in the 7th of 10 semesters, with a CR of 7.9 computed from 39 graded results. (*CR*, or *CRA*, is the Brazilian credit-weighted grade average, on a **0 to 10** scale. It is not a 4.0-scale GPA.) A one-minute tour:
+The app opens with a fictional student in the 6th of 10 semesters, with a CR of 7.9 computed from 32 graded results. (*CR*, or *CRA*, is the Brazilian credit-weighted grade average, on a **0 to 10** scale. It is not a 4.0-scale GPA.) A one-minute tour:
 
-1. **Minha Grade** (My Grid): hover over `EEL350`, or tap it on a phone, to see what it depends on and unlocks.
-2. **Planejamento** (Planning): the critical path card shows a minimum of 3 more semesters, assuming current courses are passed. That is exactly what is left before the target.
-3. In the scenario simulator, mark `EEL420` as failed. The minimum becomes 4 and the target turns **incompatible**. Choose 11 semesters and it fits again.
+1. **Minha Grade** (My Grid): hover over `EEL350` (Sistemas Lineares I), or tap it on a phone, to see what it depends on and unlocks.
+2. **Planejamento** (Planning): the critical path card shows a minimum of 4 more semesters, assuming current courses are passed. That is exactly what is left before the target.
+3. In the scenario simulator, mark `EEL350` as failed. The minimum becomes 5 and the target turns **incompatible**. Choose 11 semesters and it fits again.
 4. **Configurações** (Settings): *Recomeçar* restores the original student (type `RESTAURAR` to confirm).
 
-![Animated preview: dependencies light up, a simulated failure moves the minimum from 3 to 4 semesters, and the theme changes](docs/media/video/grade-ufrj-preview.webp)
+![Animated preview: dependencies light up, a simulated failure moves the minimum from 4 to 5 semesters, and the theme changes](docs/media/video/grade-ufrj-preview.webp)
 
 Changes stay in your browser. To run the installable, offline version locally, use the production build: `npm run build`, then `npm run preview`. To open it on a phone in the same network, use `npm run dev -- --host`.
 
@@ -100,7 +100,9 @@ flowchart LR
   A["Student record"] --> B["Drop completed<br/>courses"] --> C["Topological<br/>order (Kahn)"] --> D["Forward pass:<br/>earliest semester"] --> E["Backward pass:<br/>longest chain"] --> F["Critical courses<br/>and minimum T"]
 ```
 
-![Assuming Circuitos Elétricos I is passed, the minimum is 3 semesters; if it is failed, the minimum is 4 and the target no longer fits the known prerequisites](docs/media/professional/critical-path@2x.png)
+![Assuming Sistemas Lineares I is passed, the minimum is 4 semesters; if it is failed, the minimum is 5 and the target no longer fits the known prerequisites](docs/media/professional/critical-path@2x.png)
+
+I chose **Sistemas Lineares I** (Linear Systems I) as the example because, in my experience, it is the main bottleneck of the program. The graph shows why it matters: it directly unlocks 5 courses, more than any other mandatory course, and 14 in total. It also sits on the longest chain of the curriculum. Among the six courses the demo student is taking, it is the only one whose failure extends the minimum time.
 
 The topological order and both dynamic-programming passes visit each course and dependency a constant number of times, **O(V + E)**. The complete routine also lists everything each course unlocks, which makes it **O(V · (V + E))**. With 46 courses, that is negligible. The code is in [`src/domain/graph.ts`](src/domain/graph.ts).
 
@@ -164,8 +166,8 @@ Requires Node.js 22 or later.
 
 | Suite | Result | Covers |
 |---|---:|---|
-| Domain, sync and database | **484 of 484** | Academic rules, contracts, validation, SQL on an embedded PostgreSQL |
-| Browser (Chromium) | **353 passed, 1 not applicable** | Interface, cross-page consistency, offline use, updates, accounts, conflicts, layouts |
+| Domain, sync and database | **486 of 486** | Academic rules, contracts, validation, SQL on an embedded PostgreSQL |
+| Browser (Chromium) | **354 passed, 1 not applicable** | Interface, cross-page consistency, offline use, updates, accounts, conflicts, layouts |
 
 Results of one complete local run on Windows with Node 22, from a clean install, on December 29, 2026. Automatic retries are off, so every pass is a first-attempt pass. The case that does not apply requires WebKit.
 
@@ -175,7 +177,7 @@ Cloud scenarios use a fake server; no test reaches a real backend. One suite rec
 
 | Metric | Value | Context |
 |---|---:|---|
-| JavaScript, demo build | 136.01 kB gzip | This repository, production build |
+| JavaScript, demo build | 135.98 kB gzip | This repository, production build |
 | CSS | 14.40 kB gzip | This repository, production build |
 | Largest Contentful Paint, first visit | 2.184 s | This repository, emulated phone |
 | Cumulative Layout Shift | 0 | This repository, emulated phone |
